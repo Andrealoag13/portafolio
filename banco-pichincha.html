@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banco Pichincha V4 — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark: #111;
+      --text: #333;
+      --muted: #777;
+      --border: #e5e5e5;
+      --bg-alt: #f7f7f6;
+      --accent: #D4850A;
+      --nav-height: 60px;
+      --process-height: 52px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: #fff;
+      padding-top: calc(var(--nav-height) + var(--process-height));
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-height);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+      gap: 1rem;
+    }
+    .site-nav .nav-back {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .site-nav .nav-back:hover { color: var(--accent); }
+    .site-nav .nav-separator { color: var(--border); }
+    .site-nav .nav-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+
+    /* ─── PROCESS NAVIGATOR ───────────────────────────── */
+    .process-nav {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      height: var(--process-height);
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .process-nav::-webkit-scrollbar { display: none; }
+    .process-nav a {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .process-nav a:hover { color: var(--accent); border-color: var(--accent); }
+    .process-nav a.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ─── SECTIONS ────────────────────────────────────── */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── SECTION HEADINGS ────────────────────────────── */
+    .section-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .section-subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── HERO / STEP 00 ──────────────────────────────── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    .hero-eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--dark);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .hero-subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* ─── META GRID ───────────────────────────────────── */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .meta-item {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .meta-item:nth-child(even) { border-right: none; }
+    .meta-item:nth-last-child(-n+2) { border-bottom: none; }
+    .meta-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .meta-value {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    /* ─── DESIGN CHALLENGE BOX ────────────────────────── */
+    .design-challenge-box {
+      border-left: 4px solid var(--accent);
+      background: var(--bg-alt);
+      padding: 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1.5rem;
+    }
+    .design-challenge-box .dc-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .design-challenge-box ol {
+      list-style: none;
+      counter-reset: dc-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .design-challenge-box ol li {
+      counter-increment: dc-counter;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .design-challenge-box ol li::before {
+      content: counter(dc-counter) ".";
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+      min-width: 18px;
+      margin-top: 2px;
+    }
+    .design-challenge-box ol li p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    /* ─── HERO IMAGE ──────────────────────────────────── */
+    .hero-image-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      transition: transform 0.3s ease;
+    }
+    .hero-image-wrap:hover img { transform: scale(1.02); }
+    .hero-image-wrap .img-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 100px;
+      pointer-events: none;
+    }
+
+    /* ─── INSIGHT CARDS ───────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .insight-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: #fff;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .insight-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+      transform: translateY(-2px);
+    }
+    .insight-card .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .insight-card .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .insight-card .card-desc {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ─── ACCORDION ───────────────────────────────────── */
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+    .accordion-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--dark);
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .accordion-header:hover { background: var(--bg-alt); }
+    .accordion-header.open { background: var(--bg-alt); color: var(--accent); }
+    .accordion-icon {
+      font-size: 1.2rem;
+      color: var(--muted);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    .accordion-header.open .accordion-icon { transform: rotate(45deg); color: var(--accent); }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .accordion-body.open { max-height: 400px; }
+    .accordion-body-inner {
+      padding: 0 1.5rem 1.25rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* ─── CLIENT TYPE CARDS ───────────────────────────── */
+    .client-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .client-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: #fff;
+    }
+    .client-card .cc-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .client-card .cc-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .client-card .cc-desc {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ─── PYRAMID ─────────────────────────────────────── */
+    .pyramid-wrap {
+      margin: 2rem auto;
+      max-width: 520px;
+    }
+    .pyramid-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+    .pyramid {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+    .pyramid-level {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .pyramid-level:hover { transform: scaleX(1.01); }
+    .pyramid-level:nth-child(1) {
+      width: 38%;
+      background: var(--accent);
+      color: #fff;
+    }
+    .pyramid-level:nth-child(2) {
+      width: 66%;
+      background: #f0c27a;
+      color: var(--dark);
+    }
+    .pyramid-level:nth-child(3) {
+      width: 100%;
+      background: #fdecd0;
+      color: var(--dark);
+    }
+    .pyramid-level-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+    .pyramid-level-desc {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    /* ─── TAGS ────────────────────────────────────────── */
+    .subsection-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ─── WORKSHOP BLOCK ──────────────────────────────── */
+    .workshop-block {
+      background: var(--bg-alt);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .workshop-block p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    /* ─── SOLUTION CARDS ──────────────────────────────── */
+    .solution-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .solution-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem 1.5rem;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .solution-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+    .solution-card .card-number {
+      position: absolute;
+      top: 0.5rem;
+      right: 1rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 3rem;
+      color: var(--accent);
+      opacity: 0.13;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .solution-card .card-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 0.75rem;
+    }
+    .solution-card .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+    .solution-card .card-desc {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ─── 2 COL SYNTHESIS ─────────────────────────────── */
+    .synth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 600px) { .synth-grid { grid-template-columns: 1fr; } }
+    .synth-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .synth-card .synth-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+    }
+    .synth-card p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* ─── QUOTE BOX ───────────────────────────────────── */
+    .quote-box {
+      background: var(--bg-alt);
+      border-radius: 16px;
+      padding: 3rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .quote-mark {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 6rem;
+      color: var(--accent);
+      line-height: 0.7;
+      display: block;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+    .quote-box blockquote {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: var(--dark);
+      line-height: 1.45;
+      font-style: normal;
+    }
+
+    /* ─── STATS ROW ───────────────────────────────────── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.25rem;
+      margin: 2.5rem 0;
+    }
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-value {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .stat-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ─── CONTEXT PARAGRAPH ───────────────────────────── */
+    .context-p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 740px;
+      margin-bottom: 2rem;
+    }
+
+    /* ─── RESULT IMAGE ────────────────────────────────── */
+    .result-image-wrap {
+      margin-top: 2.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .result-image-wrap img {
+      width: 100%;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .result-image-wrap:hover img { transform: scale(1.01); }
+    .result-image-caption {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.6rem;
+    }
+
+    /* ─── FADE IN ANIMATION ───────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── LIGHTBOX ────────────────────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.75;
+      transition: opacity 0.15s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    footer p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      section { padding: 3rem 1.25rem; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .meta-item:nth-child(even) { border-right: none; }
+      .meta-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .meta-item:last-child { border-bottom: none; }
+      .pyramid-level:nth-child(1) { width: 55%; }
+      .pyramid-level:nth-child(2) { width: 78%; }
+      .quote-box { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-back">← Portfolio</a>
+    <span class="nav-separator">|</span>
+    <span class="nav-title">Banco Pichincha</span>
+  </nav>
+
+  <!-- PROCESS NAVIGATOR -->
+  <nav class="process-nav">
+    <a href="#step-00" data-step="00">00 Contexto</a>
+    <a href="#step-01" data-step="01">01 Research</a>
+    <a href="#step-02" data-step="02">02 Definición</a>
+    <a href="#step-03" data-step="03">03 Ideación</a>
+    <a href="#step-04" data-step="04">04 Prototipado</a>
+    <a href="#step-05" data-step="05">05 MVP</a>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       00 — CONTEXTO / HERO
+  ════════════════════════════════════════════ -->
+  <section id="step-00" data-step="00">
+    <div class="hero-grid">
+
+      <!-- Left column -->
+      <div>
+        <p class="hero-eyebrow">Caso de Estudio</p>
+        <h1 class="hero-title">Banco Pichincha V4</h1>
+        <p class="hero-subtitle">Reconstitución del modelo de agencia bancaria</p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <p class="meta-label">Cliente</p>
+            <p class="meta-value">Banco Pichincha</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-label">País</p>
+            <p class="meta-value">Ecuador</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-label">Sector</p>
+            <p class="meta-value">Banca</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-label">Año</p>
+            <p class="meta-value">2023</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-label">Tipo</p>
+            <p class="meta-value">Rediseño de agencias V4 — Reconstitución</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-label">Disciplinas</p>
+            <p class="meta-value">Service Design · Co-creación · Research</p>
+          </div>
+        </div>
+
+        <div class="design-challenge-box">
+          <p class="dc-label">Design Challenge</p>
+          <ol>
+            <li>
+              <p>¿Cómo crear un modelo de agencia mucho más rentable y acorde con los nuevos residentes?</p>
+            </li>
+            <li>
+              <p>¿Cómo convertir la agencia en un canal de negocio para el banco pero atendiendo principalmente a los clientes en el piso?</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Right column — hero image with lightbox -->
+      <div>
+        <div class="hero-image-wrap" data-lightbox>
+          <img
+            src="assets/casos_page2.png"
+            alt="Banco Pichincha — Caso de Estudio"
+            data-lightbox
+            onerror="this.closest('.hero-image-wrap').style.background='var(--bg-alt)';this.style.display='none';"
+          />
+          <span class="img-hint">🔍 Click para ampliar</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       01 — RESEARCH
+  ════════════════════════════════════════════ -->
+  <section id="step-01" data-step="01">
+    <p class="section-tag">Research</p>
+    <h2 class="section-title">01 — Research</h2>
+    <p class="section-subtitle">Hallazgos de entrevistas y encuestas con clientes</p>
+
+    <div class="cards-grid fade-in">
+      <div class="insight-card">
+        <span class="card-icon">🔒</span>
+        <p class="card-title">Seguridad</p>
+        <p class="card-desc">Los clientes valoran sentirse seguros en la agencia. La percepción de seguridad influye directamente en la decisión de visitar presencialmente vs. usar canales digitales.</p>
+      </div>
+      <div class="insight-card">
+        <span class="card-icon">⏱️</span>
+        <p class="card-title">Tiempo</p>
+        <p class="card-desc">Los tiempos de espera son el principal pain point. Los clientes esperan en promedio 25 minutos para ser atendidos, lo cual impacta negativamente su experiencia.</p>
+      </div>
+      <div class="insight-card">
+        <span class="card-icon">🪑</span>
+        <p class="card-title">Comodidad</p>
+        <p class="card-desc">El espacio físico debe ser acogedor. Las zonas de espera mal equipadas y la falta de señalética clara generan frustración antes de la atención.</p>
+      </div>
+      <div class="insight-card">
+        <span class="card-icon">👥</span>
+        <p class="card-title">Atención</p>
+        <p class="card-desc">La calidad del trato personal es el factor más valorado. Un asesor empático y bien informado puede convertir una gestión rutinaria en una oportunidad de fidelización.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       02 — DEFINICIÓN
+  ════════════════════════════════════════════ -->
+  <section id="step-02" data-step="02">
+    <p class="section-tag">Definición</p>
+    <h2 class="section-title">02 — Definición</h2>
+
+    <!-- ACCORDION INSIGHTS -->
+    <p class="subsection-title" style="margin-bottom:1.25rem;">Insights clave</p>
+    <div class="accordion fade-in">
+      <div class="accordion-item">
+        <button class="accordion-header">
+          El banco es percibido como...
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            El banco es percibido como un espacio frío y burocrático. Los clientes no sienten que el banco trabaja para ellos sino que ellos trabajan para el banco. La experiencia actual genera distancia emocional con la marca.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">
+          El banco debe dar...
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            El banco debe dar señales claras de que entiende y valora al cliente moderno. Esto implica digitalizar procesos, reducir fricciones, y hacer que cada visita presencial valga la pena.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">
+          La proliferación de tecnología...
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            La proliferación de tecnología no reemplaza la necesidad de contacto humano en momentos de incertidumbre financiera. La agencia debe ser el lugar donde la tecnología y el calor humano convergen.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPO DE CLIENTES -->
+    <p class="subsection-title" style="margin-bottom:1.25rem;">Tipo de clientes</p>
+    <div class="client-cards fade-in">
+      <div class="client-card">
+        <span class="cc-icon">🏦</span>
+        <p class="cc-title">Presenciales frecuentes</p>
+        <p class="cc-desc">Visitan la agencia regularmente. Alta dependencia del canal físico. Valoran el trato personalizado y la eficiencia.</p>
+      </div>
+      <div class="client-card">
+        <span class="cc-icon">🔄</span>
+        <p class="cc-title">Mixtos</p>
+        <p class="cc-desc">Combinan canales digitales y presenciales según el tipo de gestión. Son el segmento con mayor potencial de digitalización.</p>
+      </div>
+      <div class="client-card">
+        <span class="cc-icon">📱</span>
+        <p class="cc-title">Esporádicos</p>
+        <p class="cc-desc">Solo visitan la agencia para trámites que no pueden resolver digitalmente. Su experiencia debe ser rápida y sin fricciones.</p>
+      </div>
+    </div>
+
+    <!-- PYRAMID MODEL -->
+    <p class="subsection-title" style="margin-bottom:1.25rem; margin-top:2rem;">Modelos de atención</p>
+    <div class="pyramid-wrap fade-in">
+      <div class="pyramid">
+        <div class="pyramid-level">
+          <p class="pyramid-level-label">Aspiracional</p>
+          <p class="pyramid-level-desc">Asesoría financiera personalizada · Productos premium</p>
+        </div>
+        <div class="pyramid-level">
+          <p class="pyramid-level-label">Regular</p>
+          <p class="pyramid-level-desc">Gestiones estándar · Consultas · Productos básicos</p>
+        </div>
+        <div class="pyramid-level">
+          <p class="pyramid-level-label">Básico</p>
+          <p class="pyramid-level-desc">Transacciones · Retiros · Depósitos · Autogestión</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       03 — IDEACIÓN
+  ════════════════════════════════════════════ -->
+  <section id="step-03" data-step="03">
+    <p class="section-tag">Ideación</p>
+    <h2 class="section-title">03 — Ideación</h2>
+
+    <!-- WORKSHOP -->
+    <p class="subsection-title" style="margin-bottom:0.75rem;">Taller con Colaboradores</p>
+    <div class="workshop-block fade-in">
+      <p>En el taller participaron colaboradores de diferentes áreas del banco: operaciones, atención al cliente, tecnología y marketing. Se utilizaron técnicas de Design Thinking para generar ideas desde adentro de la organización. La co-creación interna permitió identificar fricciones operativas que el cliente no ve pero que determinan la calidad del servicio. Los equipos trabajaron en sprints de ideación, priorizando soluciones viables, deseables y factibles.</p>
+    </div>
+
+    <!-- PRIORIZATION TAGS -->
+    <p class="subsection-title">Priorización de características</p>
+    <div class="tags-wrap fade-in">
+      <span class="tag">🚀 Velocidad de atención</span>
+      <span class="tag">🪧 Claridad en señalética</span>
+      <span class="tag">💛 Calidez del personal</span>
+      <span class="tag">🤖 Tecnología self-service</span>
+      <span class="tag">🔐 Privacidad en gestiones</span>
+      <span class="tag">♿ Accesibilidad</span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       04 — PROTOTIPADO
+  ════════════════════════════════════════════ -->
+  <section id="step-04" data-step="04">
+    <p class="section-tag">Prototipado</p>
+    <h2 class="section-title">04 — Prototipado</h2>
+
+    <div class="solution-cards fade-in">
+      <div class="solution-card">
+        <span class="card-number">01</span>
+        <p class="card-title">Solución 1 — Agencia Digital</p>
+        <p class="card-desc">Espacio altamente tecnologizado con mínimo personal. ATMs avanzados, kioscos de autogestión, videollamadas con asesores remotos.</p>
+      </div>
+      <div class="solution-card">
+        <span class="card-number">02</span>
+        <p class="card-title">Solución 2 — Agencia Híbrida</p>
+        <p class="card-desc">Combinación de zonas de autogestión y atención presencial. Personal especializado para gestiones complejas.</p>
+      </div>
+      <div class="solution-card">
+        <span class="card-number">03</span>
+        <p class="card-title">Solución 3 — Agencia Express</p>
+        <p class="card-desc">Espacio pequeño y ágil para transacciones rápidas. Tiempo máximo de atención: 10 minutos.</p>
+      </div>
+      <div class="solution-card" style="border-color: var(--accent);">
+        <span class="card-number">04</span>
+        <span class="card-badge">Concepto Final</span>
+        <p class="card-title">Sostenible</p>
+        <p class="card-desc">Modelo de agencia con criterios de sostenibilidad ambiental y social. Espacios eficientes, tecnología green, diseño inclusivo.</p>
+      </div>
+    </div>
+
+    <div class="synth-grid fade-in">
+      <div class="synth-card">
+        <p class="synth-title">Cómo juntar</p>
+        <p>Criterios para combinar las mejores características de cada propuesta: integrar autogestión sin eliminar el calor humano, digitalizar sin excluir, y diseñar espacios que funcionen tanto para el cliente frecuente como para el esporádico. La clave está en la coexistencia de zonas con diferentes ritmos de atención.</p>
+      </div>
+      <div class="synth-card">
+        <p class="synth-title">Cómo hacer</p>
+        <p>Criterios operativos de implementación: fases de rollout por región, capacitación del personal en nuevos flujos digitales-presenciales, métricas de éxito definidas (NPS, tiempo de espera, tasa de autogestión), y ciclos de mejora continua basados en feedback en tiempo real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       05 — MVP Y RESULTADOS
+  ════════════════════════════════════════════ -->
+  <section id="step-05" data-step="05">
+    <p class="section-tag">MVP y Resultados</p>
+    <h2 class="section-title">05 — MVP y Resultados</h2>
+
+    <!-- QUOTE BOX -->
+    <div class="quote-box fade-in">
+      <span class="quote-mark">"</span>
+      <blockquote>
+        Banco Pichincha anuncia atributos enfocados en la digitalización en sus sucursales para potenciar la experiencia del cliente
+      </blockquote>
+    </div>
+
+    <!-- CONTEXT -->
+    <p class="context-p fade-in">
+      El lanzamiento de una nueva sucursal bancaria en la ciudad de Quito marca un hito en la transformación del modelo de atención de Banco Pichincha. La nueva sucursal digital presenta características más eficientes y modernas, donde se condensan todos los servicios de atención al cliente posibles de la agencia tradicional en un espacio más pequeño y tecnológicamente avanzado. CreceVerde representa un caso de estudio sobre cómo la digitalización máxima del proceso puede coexistir con una experiencia de cliente cálida y cercana.
+    </p>
+
+    <!-- STATS -->
+    <div class="stats-row fade-in">
+      <div class="stat-card">
+        <span class="stat-value">1 sucursal</span>
+        <span class="stat-label">piloto lanzada en Quito</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">40%</span>
+        <span class="stat-label">reducción de espacio físico requerido</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">Digital-first</span>
+        <span class="stat-label">modelo de atención implementado</span>
+      </div>
+    </div>
+
+    <!-- RESULT IMAGE -->
+    <div class="result-image-wrap fade-in">
+      <img
+        src="assets/casos_page2.png"
+        alt="Resultado final — Sucursal digital Quito"
+        data-lightbox
+        onerror="this.closest('.result-image-wrap').style.background='var(--bg-alt)'; this.style.display='none';"
+      />
+    </div>
+    <p class="result-image-caption">Resultado final — Sucursal digital Quito · Click para ampliar</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>¿Trabajamos juntos? <a href="mailto:andlopez@baufest.com">andlopez@baufest.com</a></p>
+    <p><a href="index.html">← Volver al portfolio</a></p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox">
+    <button id="lightbox-close" class="lightbox-close">×</button>
+    <img id="lightbox-img" class="lightbox-img" alt="Vista ampliada" />
+  </div>
+
+  <script>
+    // ── 1. PROCESS NAV SCROLL SPY ────────────────────────
+    const sections = document.querySelectorAll('section[data-step]');
+    const navLinks = document.querySelectorAll('.process-nav a[data-step]');
+
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const step = entry.target.dataset.step;
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.dataset.step === step);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+
+    sections.forEach(s => scrollObserver.observe(s));
+
+    // Smooth scroll for nav pills
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          const offset = 60 + 52 + 16; // nav + process + breathing room
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ── 2. LIGHTBOX ──────────────────────────────────────
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('[data-lightbox]').forEach(el => {
+      el.addEventListener('click', () => {
+        const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+        if (img) {
+          lightboxImg.src = img.src;
+          lightbox.classList.add('open');
+        }
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // ── 3. ACCORDION ─────────────────────────────────────
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const body = header.nextElementSibling;
+        const isOpen = header.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.accordion-header.open').forEach(h => {
+          h.classList.remove('open');
+          h.nextElementSibling.classList.remove('open');
+        });
+
+        // Toggle clicked (open if it was closed)
+        if (!isOpen) {
+          header.classList.add('open');
+          body.classList.add('open');
+        }
+      });
+    });
+
+    // ── 4. SCROLL FADE ANIMATIONS ────────────────────────
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+  </script>
+</body>
+</html>

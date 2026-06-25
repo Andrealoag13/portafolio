@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarMeUp — UX Research · Andrea López</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Poppins:wght@400;600;700&family=Karla:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #07a34f;
+      --dark: #111;
+      --text: #333;
+      --muted: #777;
+      --border: #e5e5e5;
+      --accent: #00695c;
+    }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      color: var(--text);
+      background: #fff;
+    }
+
+    a { text-decoration: none; color: var(--dark); }
+
+    /* Bilingual toggle */
+    span.en { display: none; }
+    div.en { display: none; }
+    p.en { display: none; }
+    body.lang-en span.es { display: none; }
+    body.lang-en span.en { display: inline; }
+    body.lang-en div.en { display: block; }
+    body.lang-en p.en { display: block; }
+    body.lang-en div.es { display: none; }
+    body.lang-en p.es { display: none; }
+
+    /* Fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Process sections */
+    .process-section { border-top: 1px solid var(--border); padding: 64px 24px; }
+    .process-inner { max-width: 900px; margin: 0 auto; }
+    .section-num { font-family: 'Epilogue', sans-serif; font-size: 96px; font-weight: 700; color: var(--accent); opacity: 0.08; line-height: 1; margin-bottom: -32px; }
+    .section-divider { height: 4px; background: var(--green); border-radius: 2px; max-width: 48px; margin-bottom: 20px; }
+    .section-heading { font-family: 'Epilogue', sans-serif; font-size: 28px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+    .section-text { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+
+    /* Insight grids */
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    .insight-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .insight-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 20px; }
+    .insight-card-icon { font-size: 22px; margin-bottom: 10px; }
+    .insight-card-title { font-family: 'Epilogue', sans-serif; font-weight: 700; font-size: 15px; color: #111; margin-bottom: 8px; }
+    .insight-card-text { font-size: 13px; color: #555; line-height: 1.65; }
+
+    /* Quote box */
+    .quote-box { background: #f8f8f8; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 24px 28px; margin: 24px 0; }
+    .quote-text { font-size: 16px; font-style: italic; color: #333; line-height: 1.7; margin-bottom: 10px; }
+    .quote-attr { font-size: 13px; color: #777; font-weight: 600; }
+
+    /* Stats row */
+    .stats-row { display: flex; margin: 24px 0; background: #f8f8f8; border-radius: 12px; overflow: hidden; }
+    .stat-item { flex: 1; text-align: center; padding: 28px 16px; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Epilogue', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 13px; color: #555; margin-top: 6px; line-height: 1.4; }
+
+    /* HMW box */
+    .hmw-box { background: var(--accent); color: #fff; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .hmw-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 12px; }
+    .hmw-text { font-family: 'Epilogue', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.4; }
+
+    /* Artifact box */
+    .artifact-box { background: #f8f8f8; border-radius: 12px; padding: 20px 24px; margin: 12px 0; display: flex; align-items: flex-start; gap: 16px; }
+    .artifact-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .artifact-title { font-family: 'Epilogue', sans-serif; font-weight: 700; font-size: 15px; color: #111; margin-bottom: 6px; }
+    .artifact-text { font-size: 13px; color: #555; line-height: 1.6; }
+
+    /* Findings list */
+    .findings-list { list-style: none; margin: 20px 0; padding: 0; }
+    .findings-list li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0f0f0; }
+    .findings-list li:last-child { border-bottom: none; }
+    .finding-num { font-family: 'Epilogue', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent); opacity: 0.4; flex-shrink: 0; width: 32px; }
+    .finding-text { font-size: 14px; color: #444; line-height: 1.65; }
+
+    /* Result banner */
+    .result-banner { background: var(--accent); color: #fff; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .result-title { font-family: 'Epilogue', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .result-text { font-size: 14px; opacity: 0.9; line-height: 1.8; }
+
+    /* Hero */
+    .hero {
+      background: var(--accent);
+      color: #fff;
+      padding: 110px 24px 64px;
+    }
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-client {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Epilogue', sans-serif;
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero-desc {
+      font-family: 'Karla', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      opacity: 0.9;
+      max-width: 600px;
+    }
+
+    /* Two-column layout */
+    .content-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+    }
+    .sidebar-card {
+      background: #f8f8f8;
+      border-radius: 16px;
+      padding: 28px 24px;
+      border: 1.5px solid var(--border);
+    }
+    .sidebar-heading {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .sidebar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sidebar-item-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .sidebar-item-value {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    /* Next project */
+    .next-project {
+      background: #f8f8f8;
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .next-project a {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .next-project a:hover { opacity: 0.75; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .content-wrapper {
+        grid-template-columns: 1fr;
+        padding: 32px 16px;
+      }
+      .sidebar {
+        position: static;
+        order: -1;
+      }
+      .insight-grid {
+        grid-template-columns: 1fr;
+      }
+      .insight-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stats-row {
+        flex-direction: column;
+      }
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .stat-item:last-child {
+        border-bottom: none;
+      }
+      .process-section {
+        padding: 40px 16px;
+      }
+      .section-num {
+        font-size: 64px;
+      }
+      .hmw-text {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="index.html" style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:18px;color:var(--dark);">Andrea López</a>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <a href="index.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;"><span class="es">← Inicio</span><span class="en">← Home</span></a>
+      <a href="about.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <button id="lang-toggle" style="border:1.5px solid var(--border);padding:5px 13px;border-radius:6px;cursor:pointer;background:transparent;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:#777;">EN</button>
+      <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" style="background:var(--green);color:#fff;padding:9px 18px;border-radius:8px;font-weight:600;font-size:13px;font-family:'Poppins',sans-serif;">CV</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner fade-in">
+      <p class="hero-client">StarMeUp · USA via Globant · 2021</p>
+      <h1 class="hero-title">StarMeUp — UX Research</h1>
+      <p class="hero-desc">
+        <span class="es">Investigaciones de usabilidad y arquitectura de información para una plataforma de reconocimiento organizacional usada en EE.UU.</span>
+        <span class="en">Usability research and information architecture for an organizational recognition platform used in the US.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- TWO-COLUMN CONTENT -->
+  <div class="content-wrapper">
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- SECTION 00 — Contexto -->
+      <section class="process-section fade-in" style="border-top:none; padding-top:0;">
+        <div class="process-inner">
+          <div class="section-num">00</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading">
+            <span class="es">Contexto</span>
+            <span class="en">Context</span>
+          </h2>
+          <p class="section-text">
+            <span class="es">StarMeUp es una plataforma de reconocimiento entre pares y cultura organizacional usada por empresas en EE.UU. Trabajé como UX Researcher continua en el producto, liderando múltiples ciclos de investigación para mejorar la experiencia de usuarios y la arquitectura de información.</span>
+            <span class="en">StarMeUp is a peer-to-peer recognition and organizational culture platform used by companies in the US. I worked as an ongoing UX Researcher on the product, leading multiple research cycles to improve the user experience and information architecture.</span>
+          </p>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-num">6</div>
+              <div class="stat-label">
+                <span class="es">rondas de testing</span>
+                <span class="en">testing rounds</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">NPS +73%</div>
+              <div class="stat-label">(31→54)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">7→5</div>
+              <div class="stat-label">
+                <span class="es">ítems de navegación</span>
+                <span class="en">navigation items reduced</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 01 — Metodología -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">01</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading">
+            <span class="es">Metodología de research continua</span>
+            <span class="en">Continuous Research Methodology</span>
+          </h2>
+          <p class="section-text">
+            <span class="es">Implementamos un proceso de research continuo con ciclos de 4 semanas que incluían planeación, reclutamiento, ejecución de tests y síntesis de hallazgos.</span>
+            <span class="en">We implemented a continuous research process with 4-week cycles that included planning, recruitment, test execution, and findings synthesis.</span>
+          </p>
+          <div class="insight-grid">
+            <div class="insight-card">
+              <div class="insight-card-icon">🖥️</div>
+              <div class="insight-card-title">
+                <span class="es">Usability Testing</span>
+                <span class="en">Usability Testing</span>
+              </div>
+              <p class="insight-card-text">
+                <span class="es">Tests con usuarios reales en Maze para flujos clave de la plataforma</span>
+                <span class="en">Tests with real users in Maze for key platform flows</span>
+              </p>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">🃏</div>
+              <div class="insight-card-title">
+                <span class="es">Card Sorting</span>
+                <span class="en">Card Sorting</span>
+              </div>
+              <p class="insight-card-text">
+                <span class="es">Para rediseñar la arquitectura de información y navegación principal</span>
+                <span class="en">To redesign the information architecture and main navigation</span>
+              </p>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">👥</div>
+              <div class="insight-card-title">
+                <span class="es">Entrevistas contextuales</span>
+                <span class="en">Contextual Interviews</span>
+              </div>
+              <p class="insight-card-text">
+                <span class="es">Con HR managers para entender necesidades organizacionales</span>
+                <span class="en">With HR managers to understand organizational needs</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02 — Hallazgos -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">02</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading">
+            <span class="es">Hallazgos de usabilidad</span>
+            <span class="en">Usability Findings</span>
+          </h2>
+          <ul class="findings-list">
+            <li>
+              <span class="finding-num">01</span>
+              <span class="finding-text">
+                <span class="es">El flujo de reconocimiento entre pares tenía 7 pasos — los usuarios abandonaban en el paso 4. Se rediseñó a 3 pasos con el mismo resultado.</span>
+                <span class="en">The peer recognition flow had 7 steps — users dropped off at step 4. Redesigned to 3 steps with the same outcome.</span>
+              </span>
+            </li>
+            <li>
+              <span class="finding-num">02</span>
+              <span class="finding-text">
+                <span class="es">La navegación con 7 ítems principales causaba desorientación — el card sorting reveló que los usuarios agrupaban las funciones en 5 categorías naturales.</span>
+                <span class="en">Navigation with 7 main items caused disorientation — card sorting revealed users naturally grouped functions into 5 categories.</span>
+              </span>
+            </li>
+            <li>
+              <span class="finding-num">03</span>
+              <span class="finding-text">
+                <span class="es">El módulo de "reconocimientos recibidos" era la función más valorada pero menos visible — estaba en el tercer nivel de navegación.</span>
+                <span class="en">The "received recognitions" module was the most valued feature but least visible — it was buried in the third navigation level.</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 03 — Arquitectura de información -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">03</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading">
+            <span class="es">Arquitectura de información</span>
+            <span class="en">Information Architecture</span>
+          </h2>
+          <div class="hmw-box">
+            <div class="hmw-label">How Might We</div>
+            <div class="hmw-text">
+              <span class="es">¿Cómo podríamos rediseñar la navegación de StarMeUp para que los usuarios encuentren sus reconocimientos recibidos en menos de 3 clics, sin reducir las funcionalidades disponibles?</span>
+              <span class="en">How might we redesign StarMeUp's navigation so users find their received recognitions in less than 3 clicks, without reducing available features?</span>
+            </div>
+          </div>
+          <div class="insight-grid-2">
+            <div class="insight-card">
+              <div class="insight-card-icon">📌</div>
+              <div class="insight-card-title">
+                <span class="es">Antes</span>
+                <span class="en">Before</span>
+              </div>
+              <p class="insight-card-text">
+                <span class="es">7 ítems de navegación · 3 niveles de profundidad · NPS 31</span>
+                <span class="en">7 navigation items · 3 levels deep · NPS 31</span>
+              </p>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">✅</div>
+              <div class="insight-card-title">
+                <span class="es">Después</span>
+                <span class="en">After</span>
+              </div>
+              <p class="insight-card-text">
+                <span class="es">5 ítems de navegación · Máximo 2 niveles · NPS 54</span>
+                <span class="en">5 navigation items · Maximum 2 levels · NPS 54</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 — Testing y validación -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">04</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading">
+            <span class="es">Testing y validación</span>
+            <span class="en">Testing and Validation</span>
+          </h2>
+          <p class="section-text">
+            <span class="es">Realizamos 6 rondas de usability testing a lo largo del proyecto, con entre 8-12 usuarios por ronda, usando Maze para tests no moderados y UserTesting para sesiones moderadas.</span>
+            <span class="en">We conducted 6 rounds of usability testing throughout the project, with 8-12 users per round, using Maze for unmoderated tests and UserTesting for moderated sessions.</span>
+          </p>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-num">6</div>
+              <div class="stat-label">
+                <span class="es">rondas</span>
+                <span class="en">rounds</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">52</div>
+              <div class="stat-label">
+                <span class="es">usuarios totales</span>
+                <span class="en">total users</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3 <span style="font-size:18px;"><span class="es">sem.</span><span class="en">wks</span></span></div>
+              <div class="stat-label">
+                <span class="es">promedio por ciclo</span>
+                <span class="en">avg per cycle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05 — Resultados -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">05</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading">
+            <span class="es">Resultados</span>
+            <span class="en">Results</span>
+          </h2>
+          <div class="result-banner">
+            <div class="result-title">
+              <span class="es">Impacto en la plataforma</span>
+              <span class="en">Platform Impact</span>
+            </div>
+            <div class="result-text">
+              <span class="es">El NPS de la plataforma mejoró de 31 a 54 (+73%) tras implementar los cambios de IA y flujos rediseñados. La navegación reducida de 7 a 5 ítems redujo el tiempo de onboarding en un 40%.</span>
+              <span class="en">Platform NPS improved from 31 to 54 (+73%) after implementing the IA changes and redesigned flows. Navigation reduced from 7 to 5 items cut onboarding time by 40%.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="sidebar-card fade-in">
+        <div class="sidebar-heading">
+          <span class="es">Proyecto</span>
+          <span class="en">Project</span>
+        </div>
+        <div class="sidebar-row">
+          <div>
+            <div class="sidebar-item-label">
+              <span class="es">Rol</span>
+              <span class="en">Role</span>
+            </div>
+            <div class="sidebar-item-value">UX Researcher</div>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div>
+            <div class="sidebar-item-label">
+              <span class="es">Empresa</span>
+              <span class="en">Company</span>
+            </div>
+            <div class="sidebar-item-value">Globant → StarMeUp</div>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div>
+            <div class="sidebar-item-label">
+              <span class="es">Año</span>
+              <span class="en">Year</span>
+            </div>
+            <div class="sidebar-item-value">2021</div>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div>
+            <div class="sidebar-item-label">Tools</div>
+            <div class="sidebar-item-value" style="font-size:13px;line-height:1.7;">Figma · Miro · Maze</div>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div>
+            <div class="sidebar-item-label">
+              <span class="es">Industria</span>
+              <span class="en">Industry</span>
+            </div>
+            <div class="sidebar-item-value" style="font-size:13px;">🏆 HR Tech · USA</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- NEXT PROJECT -->
+  <div class="next-project fade-in">
+    <a href="fintech.html">
+      <span class="es">Siguiente proyecto: IN Fintech BNPL →</span>
+      <span class="en">Next project: IN Fintech BNPL →</span>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Andrea López · UX Designer &amp; Researcher</p>
+  </footer>
+
+  <script>
+    document.getElementById('lang-toggle').addEventListener('click', function () {
+      document.body.classList.toggle('lang-en');
+      this.textContent = document.body.classList.contains('lang-en') ? 'ES' : 'EN';
+    });
+    const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

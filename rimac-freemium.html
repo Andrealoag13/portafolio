@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIMAC · Plan Vida Gratuito — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark: #111;
+      --text: #333;
+      --muted: #777;
+      --border: #e5e5e5;
+      --bg-alt: #f7f7f6;
+      --accent: #7B00B4;
+      --accent-2: #C8102E;
+      --nav-h: 56px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      z-index: 1000;
+    }
+
+    nav a.nav-back {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    nav a.nav-back:hover { color: var(--accent); }
+
+    nav .nav-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: var(--nav-h);
+      background: var(--bg-alt);
+      padding: 80px 64px 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.05;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 span.accent { color: var(--accent); }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .chip .chip-label {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      gap: 64px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--nav-h) + 40px);
+      height: fit-content;
+      padding-top: 64px;
+    }
+
+    .sidebar-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.18s, color 0.18s;
+    }
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+      background: var(--bg-alt);
+      color: var(--accent);
+    }
+    .sidebar-nav a .sn-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0.6;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      padding-top: 64px;
+      padding-bottom: 100px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 96px;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 80px;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.12;
+      line-height: 1;
+      margin-bottom: -20px;
+      display: block;
+      user-select: none;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* ── INTRO SECTION ── */
+    .intro-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 28px;
+    }
+
+    .context-blocks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .ctx-block {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .ctx-block-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .ctx-block p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .hmw-box {
+      border-left: 4px solid var(--accent);
+      background: var(--bg-alt);
+      border-radius: 0 12px 12px 0;
+      padding: 28px 32px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    /* ── WIREFRAME CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .wf-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: #fafafa;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wf-card-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .wf-card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .wf-card-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .wf-card .wf-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-top: 14px;
+    }
+    .wf-card .wf-bar + .wf-bar { margin-top: 6px; width: 70%; }
+    .wf-card .wf-bar + .wf-bar + .wf-bar { width: 50%; }
+
+    /* ── DESIGN CARDS ── */
+    .design-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .dc {
+      border-radius: 14px;
+      padding: 24px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dc-hero {
+      background: linear-gradient(135deg, #7B00B4 0%, #C8102E 80%, #ff6b35 100%);
+      color: #fff;
+    }
+
+    .dc-benefits {
+      background: linear-gradient(135deg, #6600a0 0%, #9400d3 100%);
+      color: #fff;
+    }
+
+    .dc-points {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff;
+    }
+
+    .dc-options {
+      background: linear-gradient(135deg, #C8102E 0%, #ff4458 100%);
+      color: #fff;
+    }
+
+    .dc-faq {
+      background: var(--bg-alt);
+      border: 1.5px solid var(--border);
+      color: var(--dark);
+    }
+
+    .dc-app {
+      background: linear-gradient(135deg, #111 0%, #333 100%);
+      color: #fff;
+    }
+
+    .dc-footer {
+      background: #111;
+      color: #fff;
+      grid-column: span 3;
+    }
+
+    .dc-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .dc-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      opacity: 0.75;
+      line-height: 1.5;
+    }
+
+    .dc-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 12px;
+      align-self: flex-start;
+    }
+
+    .dc-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    /* ── BEFORE/AFTER SLIDER ── */
+    .slider-section {
+      margin: 56px 0;
+    }
+
+    .slider-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .slider-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .slider-tag.tag-after { color: var(--accent); border-color: var(--accent); }
+
+    .ba-wrapper {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: ew-resize;
+      border: 1.5px solid var(--border);
+      user-select: none;
+    }
+
+    .ba-before, .ba-after {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Before: wireframe aesthetic */
+    .ba-before {
+      background: #f0f0f0;
+    }
+
+    .ba-before .ba-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 28px;
+      gap: 14px;
+      filter: grayscale(1);
+    }
+
+    .ba-before .wf-row {
+      height: 12px;
+      background: #ccc;
+      border-radius: 4px;
+    }
+    .ba-before .wf-row.wide { width: 85%; }
+    .ba-before .wf-row.med { width: 60%; }
+    .ba-before .wf-row.short { width: 40%; }
+
+    .ba-before .wf-hero-block {
+      height: 100px;
+      background: #ddd;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      color: #999;
+      font-weight: 600;
+    }
+
+    .ba-before .wf-card-row {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+    }
+
+    .ba-before .wf-mini {
+      height: 70px;
+      background: #ddd;
+      border-radius: 6px;
+    }
+
+    .ba-before .wf-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    /* After: full color final design */
+    .ba-after {
+      background: linear-gradient(135deg, #7B00B4 0%, #C8102E 50%, #ff6b35 100%);
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .ba-after .ba-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 28px;
+      gap: 16px;
+      color: #fff;
+    }
+
+    .ba-after .fd-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .ba-after .fd-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .ba-after .fd-cta {
+      display: inline-block;
+      background: #fff;
+      color: var(--accent);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 8px;
+      align-self: flex-start;
+    }
+
+    .ba-after .fd-cards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+    }
+
+    .ba-after .fd-card {
+      background: rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .ba-after .fd-card-icon {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    /* Handle */
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+      z-index: 10;
+    }
+
+    .ba-handle-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #fff;
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px rgba(0,0,0,0.3);
+    }
+
+    .ba-handle-btn {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── IMAGE SECTION ── */
+    .img-section {
+      margin: 48px 0;
+    }
+
+    .img-section h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .img-wrapper {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      cursor: zoom-in;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .img-wrapper:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .img-caption {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+
+    .lightbox-inner img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 72px 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    footer a:hover { opacity: 0.75; }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: 0 20px; }
+      .sidebar { display: none; }
+      .context-blocks { grid-template-columns: 1fr; }
+      .cards-grid, .design-cards { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 56px 24px 48px; }
+      .dc-footer { grid-column: span 2; }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid, .design-cards { grid-template-columns: 1fr; }
+      .dc-footer { grid-column: span 1; }
+      nav { padding: 0 20px; }
+      .nav-title { display: none; }
+    }
+
+    /* Accent line for sections */
+    .section-accent-line {
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Portfolio
+    </a>
+    <span class="nav-title">RIMAC &middot; Plan Vida Gratuito</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Caso de estudio</p>
+    <h1>Plan Vida <span class="accent">Gratuito</span></h1>
+    <div class="hero-meta">
+      <span class="chip"><span class="chip-label">Cliente</span> RIMAC Seguros</span>
+      <span class="chip"><span class="chip-label">Sector</span> Seguros / Digital</span>
+      <span class="chip"><span class="chip-label">Tipo</span> Prototipado de landing</span>
+      <span class="chip"><span class="chip-label">Disciplinas</span> UX &middot; UI &middot; Prototipado</span>
+      <span class="chip"><span class="chip-label">Objetivo</span> Captación de nuevo público</span>
+    </div>
+  </section>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <p class="sidebar-label">En esta página</p>
+      <nav class="sidebar-nav">
+        <a href="#intro"><span class="sn-num">00</span> Introducción</a>
+        <a href="#s01"><span class="sn-num">01</span> Wireframe</a>
+        <a href="#slider"><span class="sn-num">—</span> Comparativa</a>
+        <a href="#s02"><span class="sn-num">02</span> Diseño Final</a>
+        <a href="#proceso"><span class="sn-num">—</span> Proceso</a>
+      </nav>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- INTRO -->
+      <section class="section fade-in" id="intro">
+        <div class="section-accent-line"></div>
+        <p class="intro-title">¿Cómo empezó?</p>
+
+        <div class="context-blocks">
+          <div class="ctx-block">
+            <p class="ctx-block-label">Contexto</p>
+            <p>Este proyecto tiene como finalidad diseñar un nuevo diseño y proposición para captar un nuevo público.</p>
+          </div>
+          <div class="ctx-block">
+            <p class="ctx-block-label">Objetivo</p>
+            <p>Captación de nuevo cliente para el plan de vida gratuito de RIMAC Seguros.</p>
+          </div>
+          <div class="ctx-block">
+            <p class="ctx-block-label">La propuesta final</p>
+            <p>Una landing diseñada de manera ágil. Creada en la herramienta de Figma, diseñada especialmente para este fin.</p>
+          </div>
+        </div>
+
+        <div class="hmw-box">
+          ¿Cómo hacemos que acceder a un seguro de vida sea simple, gratuito y atractivo para nuevos clientes?
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- SECTION 01 -->
+      <section class="section fade-in" id="s01">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Creación de la landing (wireframe)</h2>
+          <p class="section-desc">Se creó un prototipo en baja fidelidad el cual se testeó con usuarios para su mejora, usando el design system del propio RIMAC.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="wf-card">
+            <p class="wf-card-num">Frame 1 &middot; Hero</p>
+            <p class="wf-card-title">Accede de manera gratuita a un seguro de vida</p>
+            <div class="wf-bar"></div>
+            <div class="wf-bar"></div>
+            <div class="wf-bar"></div>
+          </div>
+          <div class="wf-card">
+            <p class="wf-card-num">Frame 2 &middot; Beneficios</p>
+            <p class="wf-card-title">Con este seguro accedes a lo siguiente</p>
+            <p class="wf-card-sub">Lista de beneficios</p>
+            <div class="wf-bar"></div>
+            <div class="wf-bar"></div>
+          </div>
+          <div class="wf-card">
+            <p class="wf-card-num">Frame 3 &middot; Planes</p>
+            <p class="wf-card-title">Selección de los seguros de vida disponibles para ti</p>
+            <p class="wf-card-sub">Comparativa de planes</p>
+            <div class="wf-bar"></div>
+            <div class="wf-bar"></div>
+          </div>
+          <div class="wf-card">
+            <p class="wf-card-num">Frame 4 &middot; Proceso</p>
+            <p class="wf-card-title">¿Cómo puedes participar?</p>
+            <p class="wf-card-sub">Pasos del proceso: paso 1, paso 2, paso 3</p>
+            <div class="wf-bar"></div>
+            <div class="wf-bar"></div>
+          </div>
+          <div class="wf-card">
+            <p class="wf-card-num">Frame 5 &middot; Elegibilidad</p>
+            <p class="wf-card-title">¿Cómo puedes participar?</p>
+            <p class="wf-card-sub">Criterios de elegibilidad</p>
+            <div class="wf-bar"></div>
+            <div class="wf-bar"></div>
+          </div>
+          <div class="wf-card">
+            <p class="wf-card-num">Frame 6 &middot; Formulario</p>
+            <p class="wf-card-title">Formulario de solicitud</p>
+            <p class="wf-card-sub">Datos personales y envío</p>
+            <div class="wf-bar"></div>
+            <div class="wf-bar"></div>
+            <div class="wf-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEFORE/AFTER SLIDER -->
+      <div class="slider-section fade-in" id="slider">
+        <div class="slider-label">
+          <span class="slider-tag">&larr; Wireframe (baja fidelidad)</span>
+          <span class="slider-tag tag-after">Diseño final &rarr;</span>
+        </div>
+
+        <div class="ba-wrapper" id="baWrapper">
+          <!-- BEFORE -->
+          <div class="ba-before" id="baBefore">
+            <div class="ba-inner">
+              <div class="wf-hero-block">[ Hero &mdash; Seguro de vida gratuito ]</div>
+              <div class="wf-row wide"></div>
+              <div class="wf-row med"></div>
+              <div class="wf-row short"></div>
+              <div class="wf-card-row">
+                <div>
+                  <div class="wf-mini"></div>
+                  <div class="wf-label">Beneficio 1</div>
+                </div>
+                <div>
+                  <div class="wf-mini"></div>
+                  <div class="wf-label">Beneficio 2</div>
+                </div>
+                <div>
+                  <div class="wf-mini"></div>
+                  <div class="wf-label">Beneficio 3</div>
+                </div>
+              </div>
+              <div class="wf-row wide"></div>
+              <div class="wf-row med"></div>
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="ba-after" id="baAfter">
+            <div class="ba-inner">
+              <div class="fd-title">Plan Vida<br>Gratuito</div>
+              <div class="fd-sub">Accede sin costo a la protección que necesitas. Sin letra pequeña.</div>
+              <span class="fd-cta">Quiero mi seguro &rarr;</span>
+              <div class="fd-cards">
+                <div class="fd-card"><div class="fd-card-icon">&#x1F6E1;&#xFE0F;</div>Cobertura médica</div>
+                <div class="fd-card"><div class="fd-card-icon">&#x2764;&#xFE0F;</div>Vida y familia</div>
+                <div class="fd-card"><div class="fd-card-icon">&#x2728;</div>Sin costo</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HANDLE -->
+          <div class="ba-handle" id="baHandle">
+            <div class="ba-handle-line"></div>
+            <div class="ba-handle-btn">&#x21D4;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- SECTION 02 -->
+      <section class="section fade-in" id="s02">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Nueva imagen &mdash; Plan Vida Gratuito</h2>
+          <p class="section-desc">Se tuvo un feedback positivo de la propuesta con algo más de cambios. Como resultado, se quería una landing con la misma propuesta pero con mayor riqueza visual, gracias a la ayuda de los UX designers y al equipo del design system.</p>
+        </div>
+
+        <div class="design-cards">
+          <div class="dc dc-hero">
+            <div>
+              <div class="dc-icon">&#x1F31F;</div>
+              <p class="dc-title">Plan Vida Gratuito</p>
+              <p class="dc-sub">Hero con gradiente de colores vibrantes y llamada a la acción clara</p>
+            </div>
+            <span class="dc-badge">Hero</span>
+          </div>
+
+          <div class="dc dc-benefits">
+            <div>
+              <div class="dc-icon">&#x2705;</div>
+              <p class="dc-title">¿Qué beneficios tendrías?</p>
+              <p class="dc-sub">Cards de beneficios con íconos y descripciones claras</p>
+            </div>
+            <span class="dc-badge">Beneficios</span>
+          </div>
+
+          <div class="dc dc-points">
+            <div>
+              <div class="dc-icon">&#x2B50;</div>
+              <p class="dc-title">Disfruta de los beneficios de @puntostarRimac</p>
+              <p class="dc-sub">Beneficios adicionales del programa de puntos</p>
+            </div>
+            <span class="dc-badge">Puntos</span>
+          </div>
+
+          <div class="dc dc-options">
+            <div>
+              <div class="dc-icon">&#x1F50D;</div>
+              <p class="dc-title">Descubre otras opciones</p>
+              <p class="dc-sub">Seguro 1 &middot; Plan 2 &middot; Opción 3</p>
+            </div>
+            <span class="dc-badge">Alternativas</span>
+          </div>
+
+          <div class="dc dc-faq">
+            <div>
+              <div class="dc-icon" style="color:var(--accent)">&#x1F4AC;</div>
+              <p class="dc-title">¿Tienes dudas? ¡Las resolvemos!</p>
+              <p class="dc-sub">FAQ expandible con las preguntas más frecuentes</p>
+            </div>
+            <span class="dc-badge" style="background:var(--accent);color:#fff">FAQ</span>
+          </div>
+
+          <div class="dc dc-app">
+            <div>
+              <div class="dc-icon">&#x1F4F1;</div>
+              <p class="dc-title">Siempre vamos contigo</p>
+              <p class="dc-sub">App RIMAC + contacto y soporte disponible</p>
+            </div>
+            <span class="dc-badge">App + Contacto</span>
+          </div>
+
+          <div class="dc dc-footer">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+              <div>
+                <p class="dc-title" style="font-size:16px;">RIMAC Seguros</p>
+                <p class="dc-sub">Footer con links legales, redes sociales y datos de contacto</p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="dc-badge">Legal</span>
+                <span class="dc-badge">Redes</span>
+                <span class="dc-badge">Contacto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMAGE SECTION -->
+      <section class="img-section fade-in" id="proceso">
+        <h3>Proceso de diseño</h3>
+        <div class="img-wrapper" id="imgTrigger">
+          <img src="assets/casos_page4.png" alt="Proceso de diseño — RIMAC Plan Vida Gratuito" loading="lazy" />
+        </div>
+        <p class="img-caption">Pantallas del proceso de diseño y prototipado &middot; Haz clic para ampliar</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>¿Trabajamos juntos? <a href="mailto:andlopez@baufest.com">andlopez@baufest.com</a></p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+    <div class="lightbox-inner" id="lightboxInner">
+      <img src="assets/casos_page4.png" alt="Proceso de diseño — RIMAC Plan Vida Gratuito" />
+    </div>
+  </div>
+
+  <script>
+    // ── INTERSECTION OBSERVER (fade-in) ──
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    fadeEls.forEach(function(el) { observer.observe(el); });
+
+    // ── SIDEBAR ACTIVE STATE ──
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+
+    const sectionObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute('id');
+          sidebarLinks.forEach(function(link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(function(section) { sectionObserver.observe(section); });
+
+    // ── BEFORE/AFTER SLIDER ──
+    (function() {
+      var wrapper = document.getElementById('baWrapper');
+      var baAfter = document.getElementById('baAfter');
+      var handle = document.getElementById('baHandle');
+
+      if (!wrapper || !baAfter || !handle) return;
+
+      var isDragging = false;
+      var currentPercent = 50;
+
+      function updateSlider(percent) {
+        percent = Math.max(2, Math.min(98, percent));
+        currentPercent = percent;
+        var rightClip = 100 - percent;
+        baAfter.style.clipPath = 'inset(0 ' + rightClip + '% 0 0)';
+        handle.style.left = percent + '%';
+      }
+
+      function getPercent(clientX) {
+        var rect = wrapper.getBoundingClientRect();
+        var x = clientX - rect.left;
+        return (x / rect.width) * 100;
+      }
+
+      // Mouse events
+      handle.addEventListener('mousedown', function(e) {
+        isDragging = true;
+        e.preventDefault();
+      });
+
+      wrapper.addEventListener('mousedown', function(e) {
+        isDragging = true;
+        updateSlider(getPercent(e.clientX));
+        e.preventDefault();
+      });
+
+      document.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        updateSlider(getPercent(e.clientX));
+      });
+
+      document.addEventListener('mouseup', function() {
+        isDragging = false;
+      });
+
+      // Touch events
+      handle.addEventListener('touchstart', function(e) {
+        isDragging = true;
+        e.preventDefault();
+      }, { passive: false });
+
+      wrapper.addEventListener('touchstart', function(e) {
+        isDragging = true;
+        if (e.touches && e.touches[0]) {
+          updateSlider(getPercent(e.touches[0].clientX));
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchmove', function(e) {
+        if (!isDragging) return;
+        if (e.touches && e.touches[0]) {
+          updateSlider(getPercent(e.touches[0].clientX));
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', function() {
+        isDragging = false;
+      });
+
+      // Init at 50%
+      updateSlider(50);
+    })();
+
+    // ── LIGHTBOX ──
+    (function() {
+      var lightbox = document.getElementById('lightbox');
+      var lightboxClose = document.getElementById('lightboxClose');
+      var imgTrigger = document.getElementById('imgTrigger');
+
+      if (!lightbox || !imgTrigger) return;
+
+      function openLightbox() {
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      imgTrigger.addEventListener('click', openLightbox);
+      lightboxClose.addEventListener('click', closeLightbox);
+
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

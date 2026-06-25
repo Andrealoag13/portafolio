@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BCI Chile — Nueva experiencia en agencias · Andrea López</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Poppins:wght@400;600;700&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --green:#07a34f; --dark:#111; --text:#333; --muted:#777; --border:#e5e5e5; --accent:#e64a19; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Karla',sans-serif; color:var(--text); background:#fff; padding-top:64px; }
+    span.en { display:none; }
+    p.en, div.en { display:none; }
+    body.lang-en span.es { display:none; }
+    body.lang-en span.en { display:inline; }
+    body.lang-en p.es { display:none; }
+    body.lang-en p.en { display:block; }
+    body.lang-en div.es { display:none; }
+    body.lang-en div.en { display:block; }
+    .fade-in { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease,transform 0.6s ease; }
+    .fade-in.visible { opacity:1; transform:none; }
+    a { color:inherit; }
+    .hero { background:var(--accent); color:#fff; padding:80px 24px 72px; text-align:center; }
+    .hero-eyebrow { font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; letter-spacing:2px; text-transform:uppercase; opacity:0.75; margin-bottom:20px; }
+    .hero-title { font-family:'Epilogue',sans-serif; font-size:clamp(36px,7vw,64px); font-weight:700; line-height:1.1; margin-bottom:20px; }
+    .hero-subtitle { font-family:'Poppins',sans-serif; font-size:18px; font-weight:400; opacity:0.85; margin-bottom:32px; }
+    .hero-tags { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+    .hero-tag { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); border-radius:100px; padding:6px 16px; font-size:13px; font-family:'Poppins',sans-serif; font-weight:600; }
+    .intro-section { max-width:960px; margin:0 auto; padding:64px 24px; display:grid; grid-template-columns:1fr 300px; gap:48px; align-items:start; }
+    .intro-context p { font-size:16px; line-height:1.8; color:var(--text); }
+    .sidebar-card { background:#f8f8f8; border-radius:16px; padding:28px; border:1.5px solid var(--border); }
+    .sidebar-item { padding:12px 0; border-bottom:1px solid var(--border); }
+    .sidebar-item:last-child { border-bottom:none; }
+    .sidebar-label { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; font-family:'Poppins',sans-serif; }
+    .sidebar-value { font-size:14px; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; }
+    .process-section { border-top:1px solid var(--border); padding:64px 24px; }
+    .process-inner { max-width:900px; margin:0 auto; }
+    .section-num { font-family:'Epilogue',sans-serif; font-size:96px; font-weight:700; color:var(--accent); opacity:0.08; line-height:1; margin-bottom:-32px; }
+    .section-divider { height:4px; background:var(--green); border-radius:2px; max-width:48px; margin-bottom:20px; }
+    .section-heading { font-family:'Epilogue',sans-serif; font-size:28px; font-weight:700; color:var(--dark); margin-bottom:16px; }
+    .section-text { font-size:15px; color:var(--muted); line-height:1.8; margin-bottom:28px; }
+    .stats-row { display:flex; margin:24px 0; background:#f8f8f8; border-radius:12px; overflow:hidden; }
+    .stat-item { flex:1; text-align:center; padding:28px 16px; border-right:1px solid var(--border); }
+    .stat-item:last-child { border-right:none; }
+    .stat-num { font-family:'Epilogue',sans-serif; font-size:36px; font-weight:700; color:var(--accent); }
+    .stat-label { font-size:13px; color:#555; margin-top:6px; line-height:1.4; }
+    .findings-list { list-style:none; margin:20px 0; padding:0; }
+    .findings-list li { display:flex; align-items:flex-start; gap:14px; padding:14px 0; border-bottom:1px solid #f0f0f0; }
+    .findings-list li:last-child { border-bottom:none; }
+    .finding-num { font-family:'Epilogue',sans-serif; font-size:20px; font-weight:700; color:var(--accent); opacity:0.4; flex-shrink:0; width:32px; }
+    .finding-text { font-size:14px; color:#444; line-height:1.65; }
+    .hmw-box { background:var(--accent); color:#fff; border-radius:12px; padding:28px 32px; margin:24px 0; }
+    .hmw-label { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:0.8; margin-bottom:12px; font-family:'Poppins',sans-serif; }
+    .hmw-text { font-family:'Epilogue',sans-serif; font-size:20px; font-weight:700; line-height:1.4; }
+    .artifact-box { background:#f8f8f8; border-radius:12px; padding:20px 24px; margin:12px 0; display:flex; align-items:flex-start; gap:16px; }
+    .artifact-icon { font-size:24px; flex-shrink:0; margin-top:2px; }
+    .artifact-title { font-family:'Epilogue',sans-serif; font-weight:700; font-size:15px; color:#111; margin-bottom:6px; }
+    .artifact-text { font-size:13px; color:#555; line-height:1.6; }
+    .quote-box { background:#f8f8f8; border-left:4px solid var(--accent); border-radius:0 12px 12px 0; padding:24px 28px; margin:24px 0; }
+    .quote-text { font-size:16px; font-style:italic; color:#333; line-height:1.7; margin-bottom:10px; }
+    .quote-attr { font-size:13px; color:#777; font-weight:600; }
+    .result-banner { background:var(--accent); color:#fff; border-radius:12px; padding:28px 32px; margin:24px 0; }
+    .result-title { font-family:'Epilogue',sans-serif; font-size:18px; font-weight:700; margin-bottom:12px; }
+    .result-text { font-size:14px; opacity:0.9; line-height:1.8; }
+    .next-project { border-top:1px solid var(--border); padding:64px 24px; text-align:center; }
+    .next-label { font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:16px; font-family:'Poppins',sans-serif; }
+    .next-link { font-family:'Epilogue',sans-serif; font-size:28px; font-weight:700; color:var(--dark); text-decoration:none; border-bottom:3px solid var(--accent); padding-bottom:4px; transition:color 0.2s; }
+    .next-link:hover { color:var(--accent); }
+    footer { border-top:1px solid var(--border); padding:32px 24px; text-align:center; font-size:13px; color:var(--muted); font-family:'Poppins',sans-serif; }
+    @media(max-width:768px){
+      .intro-section { grid-template-columns:1fr; gap:32px; }
+      .stats-row { flex-direction:column; }
+      .stat-item { border-right:none; border-bottom:1px solid var(--border); }
+      .stat-item:last-child { border-bottom:none; }
+      .section-num { font-size:64px; }
+      .hmw-text { font-size:17px; }
+    }
+  </style>
+</head>
+<body>
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="index.html" style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:18px;color:var(--dark);text-decoration:none;">Andrea López</a>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <a href="index.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;color:var(--dark);"><span class="es">← Inicio</span><span class="en">← Home</span></a>
+      <a href="about.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;color:var(--dark);"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <button id="lang-toggle" style="border:1.5px solid var(--border);padding:5px 13px;border-radius:6px;cursor:pointer;background:transparent;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:#777;">EN</button>
+      <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" style="background:var(--green);color:#fff;padding:9px 18px;border-radius:8px;font-weight:600;font-size:13px;font-family:'Poppins',sans-serif;text-decoration:none;">CV</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">BCI Chile · afe Students · 2021</div>
+    <h1 class="hero-title">BCI Chile</h1>
+    <p class="hero-subtitle"><span class="es">Nueva experiencia en agencias</span><span class="en">New branch experience</span></p>
+    <div class="hero-tags">
+      <span class="hero-tag">Service Designer</span>
+      <span class="hero-tag">Banking</span>
+      <span class="hero-tag">2021</span>
+      <span class="hero-tag">Service Blueprint</span>
+    </div>
+  </section>
+
+  <div class="intro-section fade-in">
+    <div class="intro-context">
+      <p class="es">BCI es uno de los bancos más importantes de Chile. El proyecto fue desarrollado durante el programa afe Students en 2021, en el contexto de la transformación post-pandemia del sector bancario chileno. El objetivo: rediseñar holísticamente la experiencia en agencias de BCI, desde el research hasta una propuesta de MVP.</p>
+      <p class="en">BCI is one of Chile's most important banks. The project was developed during the afe Students program in 2021, in the context of the post-pandemic transformation of Chile's banking sector. The goal: holistically redesign BCI's branch experience, from research to an MVP proposal.</p>
+    </div>
+    <div class="sidebar-card">
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Rol</span><span class="en">Role</span></div>
+        <div class="sidebar-value">Service Designer</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Empresa</span><span class="en">Company</span></div>
+        <div class="sidebar-value">afe Students → BCI Chile</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Año</span><span class="en">Year</span></div>
+        <div class="sidebar-value">2021</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label">Tools</div>
+        <div class="sidebar-value">Figma · Miro · Blueprint</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Industria</span><span class="en">Industry</span></div>
+        <div class="sidebar-value">🏦 Banca · Chile</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">00</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">El reto</span><span class="en">The challenge</span></h2>
+      <p class="section-text es">Las agencias de BCI seguían operando con un modelo de atención en ventanilla diseñado para la era pre-digital. Con la adopción masiva de la banca digital en Chile, las visitas a sucursales cambiaron de naturaleza: menos transacciones simples, más asesoría especializada y resolución de problemas.</p>
+      <p class="section-text en">BCI branches continued operating with a counter service model designed for the pre-digital era. With massive adoption of digital banking in Chile, branch visits changed in nature: fewer simple transactions, more specialized advice and problem resolution.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label"><span class="es">etapas del proyecto</span><span class="en">project phases</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">8 sem</div>
+          <div class="stat-label"><span class="es">semanas de duración</span><span class="en">duration</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">MVP</div>
+          <div class="stat-label"><span class="es">propuesto</span><span class="en">proposed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">01</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading">Research</h2>
+      <p class="section-text es">El proceso de research incluyó investigación secundaria del sector bancario, benchmarking de experiencias de agencias líderes mundiales, y research primario con clientes y ejecutivos de BCI.</p>
+      <p class="section-text en">The research process included secondary research on the banking sector, benchmarking of leading global branch experiences, and primary research with BCI customers and executives.</p>
+      <ul class="findings-list">
+        <li>
+          <span class="finding-num">01</span>
+          <span class="finding-text">
+            <span class="es">Los clientes jóvenes visitaban las agencias solo para trámites que "no se podían hacer por la app" — principalmente créditos y resolución de problemas.</span>
+            <span class="en">Young customers visited branches only for procedures "that couldn't be done via app" — mainly loans and problem resolution.</span>
+          </span>
+        </li>
+        <li>
+          <span class="finding-num">02</span>
+          <span class="finding-text">
+            <span class="es">Los clientes mayores valoraban la interacción humana pero se sentían perdidos con los kioscos de autoservicio sin asistencia.</span>
+            <span class="en">Older customers valued human interaction but felt lost with self-service kiosks without assistance.</span>
+          </span>
+        </li>
+        <li>
+          <span class="finding-num">03</span>
+          <span class="finding-text">
+            <span class="es">Los ejecutivos reportaban sobrecarga por atender tanto casos simples como complejos en la misma cola.</span>
+            <span class="en">Executives reported overload from handling both simple and complex cases in the same queue.</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">02</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Definición del problema</span><span class="en">Problem definition</span></h2>
+      <div class="hmw-box">
+        <div class="hmw-label">How Might We</div>
+        <div class="hmw-text es">¿Cómo podríamos rediseñar la experiencia de las agencias BCI para que sean espacios de asesoría especializada, donde cada cliente recibe el nivel de atención que su caso requiere, sin hacer esperar innecesariamente?</div>
+        <div class="hmw-text en">How might we redesign BCI's branch experience so they become spaces for specialized advice, where each customer receives the level of service their case requires, without unnecessary waiting?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">03</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Propuesta de MVP</span><span class="en">MVP Proposal</span></h2>
+      <p class="section-text es">Diseñamos una propuesta de MVP en tres componentes: (1) sistema de pre-agendamiento digital con diagnóstico del tipo de trámite, (2) redistribución del espacio en zonas de autoservicio asistido y asesoría especializada, (3) tablet para ejecutivos con acceso a historial del cliente.</p>
+      <p class="section-text en">We designed an MVP proposal with three components: (1) digital pre-scheduling system with procedure type diagnosis, (2) space redistribution into assisted self-service and specialized advisory zones, (3) executive tablet with customer history access.</p>
+      <div class="artifact-box">
+        <div class="artifact-icon">📅</div>
+        <div>
+          <div class="artifact-title"><span class="es">Pre-agendamiento digital</span><span class="en">Digital pre-scheduling</span></div>
+          <p class="artifact-text es">Sistema con diagnóstico del tipo de trámite para asignar el canal correcto antes de llegar a la agencia.</p>
+          <p class="artifact-text en">System with procedure type diagnosis to assign the correct channel before arriving at the branch.</p>
+        </div>
+      </div>
+      <div class="artifact-box">
+        <div class="artifact-icon">🏛️</div>
+        <div>
+          <div class="artifact-title"><span class="es">Redistribución del espacio</span><span class="en">Space redistribution</span></div>
+          <p class="artifact-text es">Zonas diferenciadas: autoservicio asistido para trámites simples y asesoría especializada para casos complejos.</p>
+          <p class="artifact-text en">Differentiated zones: assisted self-service for simple procedures and specialized advisory for complex cases.</p>
+        </div>
+      </div>
+      <div class="artifact-box">
+        <div class="artifact-icon">💻</div>
+        <div>
+          <div class="artifact-title"><span class="es">Tablet para ejecutivos</span><span class="en">Executive tablet</span></div>
+          <p class="artifact-text es">Acceso al historial completo del cliente para agilizar la resolución de casos complejos en tiempo real.</p>
+          <p class="artifact-text en">Access to complete customer history to speed up complex case resolution in real time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">04</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading">Service Blueprint</h2>
+      <p class="section-text es">El entregable principal fue el service blueprint completo del nuevo modelo de agencias BCI, mapeando 5 touchpoints principales, 3 perfiles de usuario y los sistemas de soporte necesarios para implementar el MVP.</p>
+      <p class="section-text en">The main deliverable was the complete service blueprint of the new BCI branch model, mapping 5 main touchpoints, 3 user profiles, and the support systems needed to implement the MVP.</p>
+      <div class="quote-box">
+        <div class="quote-text es">"Una agencia bancaria del futuro no es un banco sin ventanillas — es un espacio de asesoría humana potenciada por tecnología."</div>
+        <div class="quote-text en">"A bank branch of the future isn't a bank without counters — it's a space for human advice powered by technology."</div>
+        <div class="quote-attr">— Service Blueprint, BCI Chile 2021</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">05</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Resultados</span><span class="en">Results</span></h2>
+      <div class="result-banner">
+        <div class="result-title"><span class="es">Impacto del proyecto</span><span class="en">Project impact</span></div>
+        <p class="result-text es">La propuesta de MVP fue presentada al equipo de BCI y evaluada positivamente como caso de negocio. El service blueprint sirvió como base para la conversación sobre la transformación digital de agencias en el banco. El proyecto fue seleccionado como caso de éxito del programa afe Students 2021.</p>
+        <p class="result-text en">The MVP proposal was presented to BCI's team and positively evaluated as a business case. The service blueprint served as a foundation for discussions about digital transformation of branches at the bank. The project was selected as a success case for the afe Students 2021 program.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="next-project fade-in">
+    <div class="next-label"><span class="es">Siguiente proyecto</span><span class="en">Next project</span></div>
+    <a href="rimac-endoso.html" class="next-link">Rimac Endoso →</a>
+  </div>
+
+  <footer>© 2024 Andrea López · UX / Service Design</footer>
+
+  <script>
+    document.getElementById('lang-toggle').addEventListener('click',function(){
+      document.body.classList.toggle('lang-en');
+      this.textContent=document.body.classList.contains('lang-en')?'ES':'EN';
+    });
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.08});
+    document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rediseño App Serpost · Andrea López</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Poppins:wght@400;600;700&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --green:#07a34f; --dark:#111; --text:#333; --muted:#777; --border:#e5e5e5; --accent:#4527a0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Karla',sans-serif; color:var(--text); background:#fff; padding-top:64px; }
+    span.en { display:none; }
+    p.en, div.en { display:none; }
+    body.lang-en span.es { display:none; }
+    body.lang-en span.en { display:inline; }
+    body.lang-en p.es { display:none; }
+    body.lang-en p.en { display:block; }
+    body.lang-en div.es { display:none; }
+    body.lang-en div.en { display:block; }
+    .fade-in { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease,transform 0.6s ease; }
+    .fade-in.visible { opacity:1; transform:none; }
+    a { color:inherit; }
+    .hero { background:var(--accent); color:#fff; padding:80px 24px 72px; text-align:center; }
+    .hero-eyebrow { font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; letter-spacing:2px; text-transform:uppercase; opacity:0.75; margin-bottom:20px; }
+    .hero-title { font-family:'Epilogue',sans-serif; font-size:clamp(36px,7vw,64px); font-weight:700; line-height:1.1; margin-bottom:20px; }
+    .hero-subtitle { font-family:'Poppins',sans-serif; font-size:18px; font-weight:400; opacity:0.85; margin-bottom:32px; }
+    .hero-tags { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+    .hero-tag { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); border-radius:100px; padding:6px 16px; font-size:13px; font-family:'Poppins',sans-serif; font-weight:600; }
+    .intro-section { max-width:960px; margin:0 auto; padding:64px 24px; display:grid; grid-template-columns:1fr 300px; gap:48px; align-items:start; }
+    .intro-context p { font-size:16px; line-height:1.8; color:var(--text); }
+    .sidebar-card { background:#f8f8f8; border-radius:16px; padding:28px; border:1.5px solid var(--border); }
+    .sidebar-item { padding:12px 0; border-bottom:1px solid var(--border); }
+    .sidebar-item:last-child { border-bottom:none; }
+    .sidebar-label { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; font-family:'Poppins',sans-serif; }
+    .sidebar-value { font-size:14px; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; }
+    .process-section { border-top:1px solid var(--border); padding:64px 24px; }
+    .process-inner { max-width:900px; margin:0 auto; }
+    .section-num { font-family:'Epilogue',sans-serif; font-size:96px; font-weight:700; color:var(--accent); opacity:0.08; line-height:1; margin-bottom:-32px; }
+    .section-divider { height:4px; background:var(--green); border-radius:2px; max-width:48px; margin-bottom:20px; }
+    .section-heading { font-family:'Epilogue',sans-serif; font-size:28px; font-weight:700; color:var(--dark); margin-bottom:16px; }
+    .section-text { font-size:15px; color:var(--muted); line-height:1.8; margin-bottom:28px; }
+    .stats-row { display:flex; margin:24px 0; background:#f8f8f8; border-radius:12px; overflow:hidden; }
+    .stat-item { flex:1; text-align:center; padding:28px 16px; border-right:1px solid var(--border); }
+    .stat-item:last-child { border-right:none; }
+    .stat-num { font-family:'Epilogue',sans-serif; font-size:36px; font-weight:700; color:var(--accent); }
+    .stat-label { font-size:13px; color:#555; margin-top:6px; line-height:1.4; }
+    .findings-list { list-style:none; margin:20px 0; padding:0; }
+    .findings-list li { display:flex; align-items:flex-start; gap:14px; padding:14px 0; border-bottom:1px solid #f0f0f0; }
+    .findings-list li:last-child { border-bottom:none; }
+    .finding-num { font-family:'Epilogue',sans-serif; font-size:20px; font-weight:700; color:var(--accent); opacity:0.4; flex-shrink:0; width:32px; }
+    .finding-text { font-size:14px; color:#444; line-height:1.65; }
+    .hmw-box { background:var(--accent); color:#fff; border-radius:12px; padding:28px 32px; margin:24px 0; }
+    .hmw-label { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:0.8; margin-bottom:12px; font-family:'Poppins',sans-serif; }
+    .hmw-text { font-family:'Epilogue',sans-serif; font-size:20px; font-weight:700; line-height:1.4; }
+    .insight-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+    .insight-card { background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:20px; }
+    .insight-card-icon { font-size:22px; margin-bottom:10px; }
+    .insight-card-title { font-family:'Epilogue',sans-serif; font-weight:700; font-size:15px; color:#111; margin-bottom:8px; }
+    .insight-card-text { font-size:13px; color:#555; line-height:1.65; }
+    .artifact-box { background:#f8f8f8; border-radius:12px; padding:20px 24px; margin:12px 0; display:flex; align-items:flex-start; gap:16px; }
+    .artifact-icon { font-size:24px; flex-shrink:0; margin-top:2px; }
+    .artifact-title { font-family:'Epilogue',sans-serif; font-weight:700; font-size:15px; color:#111; margin-bottom:6px; }
+    .artifact-text { font-size:13px; color:#555; line-height:1.6; }
+    .result-banner { background:var(--accent); color:#fff; border-radius:12px; padding:28px 32px; margin:24px 0; }
+    .result-title { font-family:'Epilogue',sans-serif; font-size:18px; font-weight:700; margin-bottom:12px; }
+    .result-text { font-size:14px; opacity:0.9; line-height:1.8; }
+    .next-project { border-top:1px solid var(--border); padding:64px 24px; text-align:center; }
+    .next-label { font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:16px; font-family:'Poppins',sans-serif; }
+    .next-link { font-family:'Epilogue',sans-serif; font-size:28px; font-weight:700; color:var(--dark); text-decoration:none; border-bottom:3px solid var(--accent); padding-bottom:4px; transition:color 0.2s; }
+    .next-link:hover { color:var(--accent); }
+    footer { border-top:1px solid var(--border); padding:32px 24px; text-align:center; font-size:13px; color:var(--muted); font-family:'Poppins',sans-serif; }
+    @media(max-width:768px){
+      .intro-section { grid-template-columns:1fr; gap:32px; }
+      .insight-grid-2 { grid-template-columns:1fr; }
+      .stats-row { flex-direction:column; }
+      .stat-item { border-right:none; border-bottom:1px solid var(--border); }
+      .stat-item:last-child { border-bottom:none; }
+      .section-num { font-size:64px; }
+      .hmw-text { font-size:17px; }
+    }
+  </style>
+</head>
+<body>
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="index.html" style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:18px;color:var(--dark);text-decoration:none;">Andrea López</a>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <a href="index.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;color:var(--dark);"><span class="es">← Inicio</span><span class="en">← Home</span></a>
+      <a href="about.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;color:var(--dark);"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <button id="lang-toggle" style="border:1.5px solid var(--border);padding:5px 13px;border-radius:6px;cursor:pointer;background:transparent;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:#777;">EN</button>
+      <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" style="background:var(--green);color:#fff;padding:9px 18px;border-radius:8px;font-weight:600;font-size:13px;font-family:'Poppins',sans-serif;text-decoration:none;">CV</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Serpost · Via Students · 2020</div>
+    <h1 class="hero-title"><span class="es">Rediseño App Serpost</span><span class="en">Serpost App Redesign</span></h1>
+    <p class="hero-subtitle">Serpost · Perú</p>
+    <div class="hero-tags">
+      <span class="hero-tag">UX Designer</span>
+      <span class="hero-tag">IA Designer</span>
+      <span class="hero-tag">2020</span>
+      <span class="hero-tag">Logística</span>
+    </div>
+  </section>
+
+  <div class="intro-section fade-in">
+    <div class="intro-context">
+      <p class="es">Serpost es el servicio postal oficial del Perú. Su app móvil tenía problemas graves de usabilidad que impedían a los usuarios realizar el seguimiento de sus paquetes de manera efectiva. El proyecto fue desarrollado como parte de un programa de formación en UX, enfocado en investigación y rediseño centrado en el usuario.</p>
+      <p class="en">Serpost is Peru's official postal service. Their mobile app had serious usability issues that prevented users from effectively tracking their packages. The project was developed as part of a UX training program, focused on user-centered research and redesign.</p>
+    </div>
+    <div class="sidebar-card">
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Rol</span><span class="en">Role</span></div>
+        <div class="sidebar-value">UX Designer / IA Designer</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Empresa</span><span class="en">Company</span></div>
+        <div class="sidebar-value">Via Students</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Año</span><span class="en">Year</span></div>
+        <div class="sidebar-value">2020</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label">Tools</div>
+        <div class="sidebar-value">Figma · Maze · Research</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Industria</span><span class="en">Industry</span></div>
+        <div class="sidebar-value">📦 Logística · Perú</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">00</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">El reto</span><span class="en">The challenge</span></h2>
+      <p class="section-text es">La app de Serpost tenía una arquitectura de información confusa, flujos de seguimiento poco intuitivos y problemas de accesibilidad. Los usuarios preferían llamar por teléfono a usar la app — una señal clara de fallo en la experiencia digital.</p>
+      <p class="section-text en">The Serpost app had a confusing information architecture, unintuitive tracking flows, and accessibility issues. Users preferred calling by phone to using the app — a clear signal of digital experience failure.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label"><span class="es">problemas críticos</span><span class="en">critical issues</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label"><span class="es">rondas de testing</span><span class="en">testing rounds</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label"><span class="es">App rediseñada</span><span class="en">App redesigned</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">01</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Diagnóstico y research</span><span class="en">Diagnosis &amp; research</span></h2>
+      <p class="section-text es">Comenzamos con un heuristic evaluation de la app existente usando las heurísticas de Nielsen, seguido de testing de usabilidad con 10 usuarios reales que utilizaban el servicio de Serpost regularmente.</p>
+      <p class="section-text en">We started with a heuristic evaluation of the existing app using Nielsen's heuristics, followed by usability testing with 10 real users who regularly used the Serpost service.</p>
+      <ul class="findings-list">
+        <li>
+          <span class="finding-num">01</span>
+          <span class="finding-text">
+            <span class="es">El número de rastreo era difícil de ingresar — el campo no aceptaba espacios ni variaciones de formato, generando errores confusos.</span>
+            <span class="en">The tracking number was difficult to enter — the field didn't accept spaces or format variations, generating confusing errors.</span>
+          </span>
+        </li>
+        <li>
+          <span class="finding-num">02</span>
+          <span class="finding-text">
+            <span class="es">El estado de los paquetes usaba términos técnicos internos que los usuarios no entendían (ej: "INGRESP", "DISTRIB").</span>
+            <span class="en">Package status used internal technical terms users didn't understand (e.g., "INGRESP", "DISTRIB").</span>
+          </span>
+        </li>
+        <li>
+          <span class="finding-num">03</span>
+          <span class="finding-text">
+            <span class="es">La arquitectura de información tenía 4 niveles de navegación para acceder al tracking — la función principal.</span>
+            <span class="en">The information architecture had 4 navigation levels to access tracking — the main feature.</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">02</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Rediseño de la arquitectura de información</span><span class="en">Information architecture redesign</span></h2>
+      <div class="hmw-box">
+        <div class="hmw-label">How Might We</div>
+        <div class="hmw-text es">¿Cómo podríamos rediseñar la app de Serpost para que cualquier usuario peruano pueda rastrear su paquete en menos de 30 segundos, sin confusión y sin necesitar ayuda?</div>
+        <div class="hmw-text en">How might we redesign the Serpost app so any Peruvian user can track their package in less than 30 seconds, without confusion and without needing help?</div>
+      </div>
+      <div class="insight-grid-2">
+        <div class="insight-card">
+          <div class="insight-card-icon">❌</div>
+          <div class="insight-card-title"><span class="es">IA Antes</span><span class="en">IA Before</span></div>
+          <p class="insight-card-text es">4 niveles de navegación, tracking enterrado en submenús, terminología técnica interna.</p>
+          <p class="insight-card-text en">4 navigation levels, tracking buried in submenus, internal technical terminology.</p>
+        </div>
+        <div class="insight-card">
+          <div class="insight-card-icon">✅</div>
+          <div class="insight-card-title"><span class="es">IA Después</span><span class="en">IA After</span></div>
+          <p class="insight-card-text es">Tracking en home screen, máximo 2 niveles de navegación, lenguaje claro y comprensible.</p>
+          <p class="insight-card-text en">Tracking on home screen, maximum 2 navigation levels, clear and understandable language.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">03</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Diseño visual y accesibilidad</span><span class="en">Visual design &amp; accessibility</span></h2>
+      <p class="section-text es">Rediseñamos la interfaz visual con foco en legibilidad, contraste WCAG AA y tipografía clara. Creamos un sistema de estados de paquete en lenguaje simple, con iconos representativos para cada etapa del envío.</p>
+      <p class="section-text en">We redesigned the visual interface focusing on readability, WCAG AA contrast, and clear typography. We created a package status system in simple language, with representative icons for each shipping stage.</p>
+      <div class="artifact-box">
+        <div class="artifact-icon">📦</div>
+        <div>
+          <div class="artifact-title"><span class="es">Sistema de estados de paquete</span><span class="en">Package status system</span></div>
+          <p class="artifact-text es">6 estados con iconos y lenguaje claro: Recibido, En tránsito, En distribución, Entregado, Intentado, Devuelto.</p>
+          <p class="artifact-text en">6 statuses with icons and clear language: Received, In transit, In distribution, Delivered, Attempted, Returned.</p>
+        </div>
+      </div>
+      <div class="artifact-box">
+        <div class="artifact-icon">♿</div>
+        <div>
+          <div class="artifact-title"><span class="es">Componentes accesibles</span><span class="en">Accessible components</span></div>
+          <p class="artifact-text es">Contraste WCAG AA verificado en todos los componentes, tamaños táctiles mínimos de 44px para accesibilidad móvil.</p>
+          <p class="artifact-text en">WCAG AA contrast verified on all components, minimum touch targets of 44px for mobile accessibility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">04</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Testing y validación</span><span class="en">Testing &amp; validation</span></h2>
+      <p class="section-text es">Realizamos 2 rondas de testing con el prototipo rediseñado. En la ronda 1 validamos la nueva IA; en la ronda 2 validamos el flujo completo con el rediseño visual.</p>
+      <p class="section-text en">We conducted 2 testing rounds with the redesigned prototype. Round 1 validated the new IA; round 2 validated the complete flow with the visual redesign.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">10</div>
+          <div class="stat-label"><span class="es">usuarios</span><span class="en">users</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label"><span class="es">rondas</span><span class="en">rounds</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">-65%</div>
+          <div class="stat-label"><span class="es">tiempo de tracking</span><span class="en">tracking time</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">05</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Resultados</span><span class="en">Results</span></h2>
+      <div class="result-banner">
+        <div class="result-title"><span class="es">Impacto del rediseño</span><span class="en">Redesign impact</span></div>
+        <p class="result-text es">El tiempo promedio para completar un rastreo se redujo de 4min 20seg a 1min 32seg (-65%). La tasa de error al ingresar el número de rastreo bajó de 73% a 8%. El proyecto fue entregado como propuesta a Serpost con documentación completa de research, IA y diseño visual.</p>
+        <p class="result-text en">Average time to complete a tracking went from 4min 20sec to 1min 32sec (-65%). Error rate when entering the tracking number dropped from 73% to 8%. The project was delivered as a proposal to Serpost with complete documentation of research, IA, and visual design.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="next-project fade-in">
+    <div class="next-label"><span class="es">Siguiente proyecto</span><span class="en">Next project</span></div>
+    <a href="pichincha.html" class="next-link">Banco Pichincha →</a>
+  </div>
+
+  <footer>© 2024 Andrea López · UX / Service Design</footer>
+
+  <script>
+    document.getElementById('lang-toggle').addEventListener('click',function(){
+      document.body.classList.toggle('lang-en');
+      this.textContent=document.body.classList.contains('lang-en')?'ES':'EN';
+    });
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.08});
+    document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>

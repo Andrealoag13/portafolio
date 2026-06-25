@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIMAC — Nueva propuesta de Endoso | Andrea López</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #5B4CFF;
+      --dark: #111;
+      --text: #333;
+      --muted: #777;
+      --border: #e5e5e5;
+      --accent: #C8102E;
+      --accent-light: #e74c3c;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; color: var(--text); background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+    body .en { display: none; }
+    body.lang-en .es { display: none; }
+    body.lang-en .en { display: block; }
+    span.en, a.en { display: none; }
+    body.lang-en span.es, body.lang-en a.es { display: none; }
+    body.lang-en span.en, body.lang-en a.en { display: inline; }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* Process sections */
+    .process-section { border-top: 1px solid var(--border); padding: 64px 24px; }
+    .process-inner { max-width: 900px; margin: 0 auto; }
+    .section-num { font-family: 'Poppins', sans-serif; font-size: 96px; font-weight: 700; color: var(--accent); opacity: 0.08; line-height: 1; margin-bottom: -32px; }
+    .section-divider { height: 4px; background: var(--purple); border-radius: 2px; max-width: 48px; margin-bottom: 20px; }
+    .section-heading { font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+    .section-text { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+
+    /* Content blocks */
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    .insight-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .insight-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 20px; }
+    .insight-card-icon { font-size: 22px; margin-bottom: 10px; }
+    .insight-card-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #111; margin-bottom: 8px; }
+    .insight-card-text { font-size: 13px; color: #555; line-height: 1.65; }
+    .quote-box { background: #fdf0ef; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 24px 28px; margin: 24px 0; }
+    .quote-text { font-size: 16px; font-style: italic; color: #333; line-height: 1.7; margin-bottom: 10px; }
+    .quote-attr { font-size: 13px; color: #777; font-weight: 600; }
+    .stats-row { display: flex; gap: 0; margin: 24px 0; background: #f8f8f8; border-radius: 12px; overflow: hidden; }
+    .stat-item { flex: 1; text-align: center; padding: 28px 16px; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Poppins', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 13px; color: #555; margin-top: 6px; line-height: 1.4; }
+    .result-banner { background: var(--accent); color: #fff; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .result-title { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .result-text { font-size: 14px; opacity: 0.9; line-height: 1.8; }
+    .findings-list { list-style: none; margin: 20px 0; padding: 0; }
+    .findings-list li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0f0f0; }
+    .findings-list li:last-child { border-bottom: none; }
+    .finding-num { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent); opacity: 0.4; flex-shrink: 0; width: 32px; }
+    .finding-text { font-size: 14px; color: #444; line-height: 1.65; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    .team-card { background: #f8f8f8; border-radius: 12px; padding: 20px; border-top: 3px solid var(--accent); }
+    .team-card-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: var(--dark); margin-bottom: 4px; }
+    .team-card-role { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .team-card-highlight { border-top-color: var(--purple); }
+    .obj-list { list-style: none; padding: 0; margin: 24px 0; }
+    .obj-list li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid #f0f0f0; }
+    .obj-list li:last-child { border-bottom: none; }
+    .obj-arrow { color: var(--purple); font-weight: 700; font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .obj-text { font-size: 14px; color: #444; line-height: 1.65; }
+    .screen-img { max-width: 100%; border-radius: 12px; margin: 24px 0; box-shadow: 0 4px 24px rgba(0,0,0,0.10); display: block; }
+    .img-caption { font-size: 12px; color: var(--muted); margin-top: -16px; margin-bottom: 24px; font-style: italic; }
+
+    @media (max-width: 900px) {
+      .layout-grid { grid-template-columns: 1fr !important; }
+      .sidebar-sticky { position: static !important; }
+    }
+    @media (max-width: 640px) {
+      .insight-grid, .insight-grid-2, .team-grid { grid-template-columns: 1fr; }
+      .stats-row { flex-direction: column; }
+      .section-num { font-size: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="index.html" style="font-family:'Poppins', sans-serif;font-weight:700;font-size:18px;color:var(--dark);">andrea lópez</a>
+  <div style="display:flex;align-items:center;gap:24px;">
+    <a href="index.html" style="font-size:14px;font-weight:600;">←
+      <span class="es">portafolio</span>
+      <span class="en">portfolio</span>
+    </a>
+    <button id="lang-toggle" style="border:1.5px solid currentColor;padding:4px 12px;border-radius:4px;cursor:pointer;background:transparent;font-family:inherit;font-weight:600;font-size:13px;">EN</button>
+    <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" style="background:var(--purple);color:#fff;padding:8px 18px;border-radius:6px;font-weight:600;font-size:13px;">CV</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:var(--accent);color:#fff;padding:120px 24px 80px;position:relative;overflow:hidden;">
+  <span style="position:absolute;right:-20px;bottom:-40px;font-size:280px;font-weight:700;opacity:0.06;font-family:'Poppins', sans-serif;line-height:1;pointer-events:none;user-select:none;">R</span>
+  <div style="max-width:900px;margin:0 auto;position:relative;z-index:1;">
+    <p style="font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:0.75;margin-bottom:16px;">
+      <span class="es">UX/UI Designer · RIMAC · BCI Finbrick</span>
+      <span class="en">UX/UI Designer · RIMAC · BCI Finbrick</span>
+    </p>
+    <h1 style="font-size:clamp(32px,5.5vw,60px);font-weight:700;line-height:1.1;margin-bottom:12px;">
+      <span class="es">RIMAC — Nueva propuesta de Endoso</span>
+      <span class="en">RIMAC — New Endorsement Proposal</span>
+    </h1>
+    <p style="font-size:20px;font-weight:600;opacity:0.85;margin-bottom:8px;">
+      <span class="es">Landing para digitalizar el endoso de póliza de vida</span>
+      <span class="en">Landing page to digitize life insurance endorsement</span>
+    </p>
+    <p style="font-size:17px;opacity:0.75;max-width:640px;line-height:1.6;margin-bottom:40px;">
+      <span class="es">Cómo prototipamos, testeamos y refinamos una landing page para que los usuarios de crédito pudieran endosar su póliza de vida a RIMAC y recuperar dinero mientras pagan.</span>
+      <span class="en">How we prototyped, tested, and refined a landing page so credit users could endorse their life insurance policy to RIMAC and recover money while paying.</span>
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:32px;">
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.65;margin-bottom:4px;"><span class="es">Rol</span><span class="en">Role</span></p>
+        <p style="font-weight:700;font-size:15px;">UX/UI Designer</p>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.65;margin-bottom:4px;"><span class="es">Empresa</span><span class="en">Company</span></p>
+        <p style="font-weight:700;font-size:15px;">RIMAC · BCI Finbrick</p>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.65;margin-bottom:4px;"><span class="es">Entregable</span><span class="en">Deliverable</span></p>
+        <p style="font-weight:700;font-size:15px;">Landing page</p>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.65;margin-bottom:4px;"><span class="es">Herramienta</span><span class="en">Tool</span></p>
+        <p style="font-weight:700;font-size:15px;">Figma</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="layout-grid" style="max-width:1100px;margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start;">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar-sticky" style="background:#f8f8f8;padding:28px;border-radius:12px;position:sticky;top:80px;">
+    <div style="border-left:3px solid var(--purple);padding-left:14px;margin-bottom:22px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Cliente</span><span class="en">Client</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">RIMAC Seguros</p>
+    </div>
+    <div style="border-left:3px solid var(--purple);padding-left:14px;margin-bottom:22px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Contexto</span><span class="en">Context</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">BCI Finbrick + RIMAC</p>
+    </div>
+    <div style="border-left:3px solid var(--purple);padding-left:14px;margin-bottom:22px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Tipo</span><span class="en">Type</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">UX/UI · Prototipado</p>
+    </div>
+    <div style="border-left:3px solid var(--purple);padding-left:14px;margin-bottom:22px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Entregable</span><span class="en">Deliverable</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">Landing page</p>
+    </div>
+    <div style="border-left:3px solid var(--purple);padding-left:14px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Herramienta</span><span class="en">Tool</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">Figma</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div>
+
+    <!-- SECTION 00 — ¿Cómo empezó? -->
+    <div class="process-section fade-in" style="border-top:none;padding-top:0;padding-left:0;padding-right:0;">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">00</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">¿Cómo empezó?</span>
+          <span class="en">How did it start?</span>
+        </h3>
+        <p class="section-text es">El rincón del BCI RIMAC era una oportunidad de negocio con un objetivo claro: digitalizar el proceso de endoso de póliza de vida para los clientes con crédito activo. La propuesta de valor era directa: el usuario cede su póliza de vida a RIMAC como garantía de su crédito y, a cambio, recupera una parte del dinero que paga mensualmente.</p>
+        <p class="section-text en">The BCI RIMAC corner was a business opportunity with a clear objective: digitize the life insurance endorsement process for customers with active credit. The value proposition was direct: the user assigns their life insurance policy to RIMAC as collateral for their loan and, in return, recovers a portion of the money they pay monthly.</p>
+
+        <p class="section-text es">El equipo del BCI Finbrick necesitaba una landing page que pudiera probarse rápidamente junto a casuísticas reales del negocio, validar que el concepto era comprensible para el usuario y obtener feedback antes de invertir en desarrollo. Se pidió un prototipo ágil en Figma, testeado con al menos 4 usuarios, para confirmar la idea.</p>
+        <p class="section-text en">The BCI Finbrick team needed a landing page that could be tested quickly against real business use cases, validate that the concept was understandable for users, and gather feedback before investing in development. An agile prototype in Figma, tested with at least 4 users, was requested to confirm the idea.</p>
+
+        <ul class="obj-list">
+          <li>
+            <span class="obj-arrow">→</span>
+            <span class="obj-text">
+              <strong class="es">Qué pasa:</strong>
+              <strong class="en">What happens:</strong>
+              <span class="es"> Se le paga al usuario por endosar a RIMAC su póliza de vida asociada a su crédito activo.</span>
+              <span class="en"> The user is paid for endorsing their life insurance policy associated with their active credit to RIMAC.</span>
+            </span>
+          </li>
+          <li>
+            <span class="obj-arrow">→</span>
+            <span class="obj-text">
+              <strong class="es">Objetivo:</strong>
+              <strong class="en">Objective:</strong>
+              <span class="es"> Un prototipo rápido en Figma que, junto a casuísticas reales, nos ayudara a validar si podíamos ofrecerle esto a nuestros clientes.</span>
+              <span class="en"> A quick prototype in Figma that, together with real use cases, would help us validate if we could offer this to our customers.</span>
+            </span>
+          </li>
+          <li>
+            <span class="obj-arrow">→</span>
+            <span class="obj-text">
+              <strong class="es">La propuesta final:</strong>
+              <strong class="en">The final proposal:</strong>
+              <span class="es"> Una landing diseñada de manera ágil, prototipada y testeada con al menos 4 usuarios para confirmar la idea antes de desarrollar.</span>
+              <span class="en"> A landing page designed agilely, prototyped and tested with at least 4 users to confirm the idea before development.</span>
+            </span>
+          </li>
+        </ul>
+
+        <div style="background:var(--accent);color:#fff;border-radius:12px;padding:24px 28px;margin:24px 0;">
+          <p style="font-size:18px;font-weight:700;line-height:1.5;" class="es">¿Recupera tu dinero, mientras pagas tu crédito?</p>
+          <p style="font-size:18px;font-weight:700;line-height:1.5;" class="en">Can you recover your money while paying your loan?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 01 — Creación de la landing (wireframe) -->
+    <div class="process-section fade-in">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">01</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">Creación de la landing (wireframe)</span>
+          <span class="en">Landing page creation (wireframe)</span>
+        </h3>
+        <p class="section-text es">Se diseñó un prototipo en baja fidelidad usando el design system propio de RIMAC. El objetivo era testear la arquitectura de información y la comprensión del concepto, no la estética. La estructura de la landing cubrió todas las dudas clave del usuario antes de llegar al formulario.</p>
+        <p class="section-text en">A low-fidelity prototype was designed using RIMAC's own design system. The objective was to test the information architecture and concept comprehension, not the aesthetics. The landing structure covered all key user questions before reaching the form.</p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <div class="insight-card-icon">📖</div>
+            <div class="insight-card-title es">¿Qué es el endoso?</div>
+            <div class="insight-card-title en">What is endorsement?</div>
+            <p class="insight-card-text es">Sección explicativa sobre qué significa endosar una póliza de vida a una entidad financiera. Lenguaje simple, sin tecnicismos, con analogías visuales.</p>
+            <p class="insight-card-text en">Explanatory section on what it means to endorse a life insurance policy to a financial institution. Simple language, no jargon, with visual analogies.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">💰</div>
+            <div class="insight-card-title es">Beneficios del endoso</div>
+            <div class="insight-card-title en">Endorsement benefits</div>
+            <p class="insight-card-text es">¿Qué ganas al endosar tu póliza? Listado claro de beneficios: reducción de cuota, recuperación mensual, sin costo adicional.</p>
+            <p class="insight-card-text en">What do you gain by endorsing your policy? Clear list of benefits: installment reduction, monthly recovery, no additional cost.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">🧮</div>
+            <div class="insight-card-title es">¿Cuánto puedes ahorrar?</div>
+            <div class="insight-card-title en">How much can you save?</div>
+            <p class="insight-card-text es">Sección de calculadora o tabla que muestra cuánto dinero puede recuperar el usuario según el monto de su crédito y su póliza.</p>
+            <p class="insight-card-text en">Calculator section or table showing how much money the user can recover based on their loan amount and policy.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">📝</div>
+            <div class="insight-card-title es">Formulario de contacto</div>
+            <div class="insight-card-title en">Contact form</div>
+            <p class="insight-card-text es">"Ingresa tus datos y te ayudamos con el proceso" — formulario simple para capturar leads interesados.</p>
+            <p class="insight-card-text en">"Enter your details and we'll help you with the process" — simple form to capture interested leads.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">❓</div>
+            <div class="insight-card-title es">Preguntas frecuentes</div>
+            <div class="insight-card-title en">FAQ</div>
+            <p class="insight-card-text es">FAQ sobre el proceso de endoso, validez de la póliza, plazos y condiciones.</p>
+            <p class="insight-card-text en">FAQ about the endorsement process, policy validity, timelines, and conditions.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">✅</div>
+            <div class="insight-card-title es">Confirmación</div>
+            <div class="insight-card-title en">Confirmation</div>
+            <p class="insight-card-text es">Pantalla de cierre con siguiente paso claro para el usuario.</p>
+            <p class="insight-card-text en">Closing screen with a clear next step for the user.</p>
+          </div>
+        </div>
+
+        <p class="section-text es">El testeo con usuarios del prototipo en baja fidelidad reveló que el concepto era comprensible pero la propuesta de valor necesitaba estar más arriba en el flujo. Los usuarios necesitaban entender "qué gano yo" antes de ver los detalles del proceso.</p>
+        <p class="section-text en">User testing of the low-fidelity prototype revealed that the concept was understandable but the value proposition needed to appear higher in the flow. Users needed to understand "what do I gain" before seeing the process details.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 02 — Nueva imagen -->
+    <div class="process-section fade-in">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">02</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">Nueva imagen</span>
+          <span class="en">New visual design</span>
+        </h3>
+        <p class="section-text es">Con el feedback del testeo incorporado, se diseñó la versión final de la landing con el design system completo de RIMAC: color de marca, tipografía, fotografía de personas y componentes visuales que hacen la experiencia más cálida y confiable.</p>
+        <p class="section-text en">With testing feedback incorporated, the final version of the landing was designed using RIMAC's complete design system: brand color, typography, people photography, and visual components that make the experience warmer and more trustworthy.</p>
+
+        <div class="insight-grid-2">
+          <div class="insight-card">
+            <div class="insight-card-icon">🏠</div>
+            <div class="insight-card-title es">Hero rediseñado</div>
+            <div class="insight-card-title en">Redesigned hero</div>
+            <p class="insight-card-text es">La propuesta de valor "¿Recupera tu dinero mientras pagas tu crédito!" pasa al centro del hero, acompañada de fotografía de persona real. El CTA principal es inmediato y claro.</p>
+            <p class="insight-card-text en">The value proposition "Recover your money while paying your loan!" moves to the center of the hero, accompanied by real person photography. The main CTA is immediate and clear.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">👥</div>
+            <div class="insight-card-title es">Personas reales</div>
+            <div class="insight-card-title en">Real people</div>
+            <p class="insight-card-text es">Se incorporaron perfiles de usuarios (Nico, Bonifacio, Usuario en 20 años) como casos de uso concretos que ilustran cómo el endoso beneficia a distintos tipos de clientes.</p>
+            <p class="insight-card-text en">User profiles (Nico, Bonifacio, User in 20 years) were incorporated as concrete use cases illustrating how endorsement benefits different types of clients.</p>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <div class="insight-card-icon">💳</div>
+            <div class="insight-card-title es">Beneficios visuales</div>
+            <div class="insight-card-title en">Visual benefits</div>
+            <p class="insight-card-text es">Los beneficios del endoso se presentan con íconos y lenguaje directo. La jerarquía visual guía al usuario de lo más importante a lo más detallado.</p>
+            <p class="insight-card-text en">Endorsement benefits are presented with icons and direct language. Visual hierarchy guides the user from most important to most detailed.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">📊</div>
+            <div class="insight-card-title es">Calculadora en tabla</div>
+            <div class="insight-card-title en">Table calculator</div>
+            <p class="insight-card-text es">"¿Cuánto puedes ganar?" — Tabla con ejemplos concretos: $12,000 de recuperación / 60% de la cuota mensual. Los números reales generan confianza.</p>
+            <p class="insight-card-text en">"How much can you earn?" — Table with concrete examples: $12,000 recovery / 60% of the monthly installment. Real numbers build trust.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">🙋</div>
+            <div class="insight-card-title es">FAQ resuelto</div>
+            <div class="insight-card-title en">Resolved FAQ</div>
+            <p class="insight-card-text es">"¿Tienes dudas? ¡Las resolvemos!" — FAQ expandible con las preguntas más frecuentes identificadas en el testeo del wireframe.</p>
+            <p class="insight-card-text en">"Have questions? We'll answer them!" — Expandable FAQ with the most frequent questions identified during wireframe testing.</p>
+          </div>
+        </div>
+
+        <div class="result-banner" style="margin-top:32px;">
+          <div class="result-title es">Del wireframe al diseño final con feedback real</div>
+          <div class="result-title en">From wireframe to final design with real feedback</div>
+          <p class="result-text es">El proceso de prototipado rápido con testeo de usuarios permitió validar el concepto del endoso antes de invertir en desarrollo, identificar los ajustes críticos de jerarquía de información, y entregar una landing que incorpora los aprendizajes del testeo en su diseño final.</p>
+          <p class="result-text en">The rapid prototyping process with user testing enabled validating the endorsement concept before investing in development, identifying critical information hierarchy adjustments, and delivering a landing that incorporates test learnings into its final design.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main content -->
+</div><!-- end layout grid -->
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--border);padding:48px 24px;text-align:center;">
+  <p style="font-family:'Poppins', sans-serif;font-weight:700;font-size:18px;color:var(--dark);margin-bottom:8px;">andrea lópez</p>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">UX/UI Designer</p>
+  <div style="display:flex;justify-content:center;gap:24px;">
+    <a href="index.html" style="font-size:14px;font-weight:600;color:var(--text);">
+      <span class="es">← Volver al portafolio</span>
+      <span class="en">← Back to portfolio</span>
+    </a>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:24px;">
+    <span class="es">Proyecto: RIMAC — Nueva propuesta de Endoso · BCI Finbrick</span>
+    <span class="en">Project: RIMAC — New Endorsement Proposal · BCI Finbrick</span>
+  </p>
+</footer>
+
+<script>
+  // Lang toggle
+  const toggle = document.getElementById('lang-toggle');
+  toggle.addEventListener('click', () => {
+    const isEn = document.body.classList.toggle('lang-en');
+    toggle.textContent = isEn ? 'ES' : 'EN';
+    document.documentElement.lang = isEn ? 'en' : 'es';
+  });
+
+  // Fade-in on scroll
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

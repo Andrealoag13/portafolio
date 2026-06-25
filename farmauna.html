@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmaUna — Andrea López Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Poppins:wght@400;600;700&family=Karla:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #07a34f;
+      --accent: #2e7d32;
+      --accent-light: #e8f5e9;
+      --accent-mid: #a5d6a7;
+      --dark: #111;
+      --text: #333;
+      --muted: #777;
+      --border: #e5e5e5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      color: var(--text);
+      background: #fff;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Lang */
+    span.en { display: none; }
+    body.lang-en span.es { display: none; }
+    body.lang-en span.en { display: inline; }
+    div.en { display: none; }
+    body.lang-en div.es { display: none; }
+    body.lang-en div.en { display: block; }
+
+    /* Fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--dark);
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--accent); }
+    #lang-toggle {
+      border: 1.5px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: transparent;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    #lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-cv {
+      background: var(--green);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.2s;
+    }
+    .nav-cv:hover { background: #059044; }
+
+    /* Hero */
+    .case-hero {
+      background: linear-gradient(135deg, #1b5e20 0%, var(--accent) 60%, #388e3c 100%);
+      padding: 120px 24px 64px;
+      color: #fff;
+    }
+    .case-hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .case-breadcrumb {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 16px;
+    }
+    .case-breadcrumb a { color: rgba(255,255,255,0.6); }
+    .case-breadcrumb a:hover { color: #fff; }
+    .case-hero h1 {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .case-hero-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.85);
+      max-width: 600px;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+    .case-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .case-meta-item { }
+    .case-meta-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 4px;
+    }
+    .case-meta-value {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+    }
+
+    /* Key stats strip */
+    .stats-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-strip-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: flex;
+      gap: 0;
+    }
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      padding: 0 20px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Layout */
+    .case-body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* Sidebar nav */
+    .case-sidebar { position: sticky; top: 88px; }
+    .sidebar-nav-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border-left: 2px solid var(--border);
+      padding-left: 14px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .sidebar-nav-item:hover { color: var(--accent); border-color: var(--accent); }
+    .sidebar-nav-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      opacity: 0.5;
+    }
+    .sidebar-tools {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .tools-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .tool-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin: 3px 3px 3px 0;
+    }
+
+    /* Case sections */
+    .case-main {}
+    .case-section {
+      margin-bottom: 64px;
+      padding-top: 8px;
+    }
+    .section-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .section-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.75;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    /* HMW callout */
+    .hmw-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .hmw-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hmw-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Findings */
+    .findings-list { list-style: none; margin: 0; padding: 0; }
+    .finding-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 18px 20px;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.2s;
+    }
+    .finding-item:hover { border-color: var(--accent-mid); }
+    .finding-num {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .finding-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Insight cards (user types) */
+    .insight-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .insight-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .insight-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(46,125,50,0.08); }
+    .insight-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .insight-type {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .insight-freq {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .insight-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Plan cards */
+    .plan-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .plan-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .plan-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 4px 24px rgba(46,125,50,0.12);
+    }
+    .plan-card.featured .plan-badge {
+      display: block;
+    }
+    .plan-badge {
+      display: none;
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+    .plan-name {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .plan-price {
+      font-family: 'Poppins', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .plan-period {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .plan-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 12px 0;
+      font-style: italic;
+    }
+    .plan-features { list-style: none; padding: 0; margin: 0; }
+    .plan-feature {
+      font-size: 13px;
+      color: var(--text);
+      padding: 5px 0;
+      border-top: 1px solid #f5f5f5;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .plan-feature::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Artifact box */
+    .artifact-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #fafafa;
+      transition: border-color 0.2s;
+    }
+    .artifact-box:hover { border-color: var(--accent); }
+    .artifact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .artifact-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+    .artifact-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Result banner */
+    .result-banner {
+      background: linear-gradient(135deg, #1b5e20, var(--accent));
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+    .result-banner-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 10px;
+    }
+    .result-banner-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.92);
+      max-width: 560px;
+    }
+    .result-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .result-stat-number {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .result-stat-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Next project */
+    .next-project {
+      border-top: 1px solid var(--border);
+      padding: 48px 24px;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .next-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .next-title {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark);
+      transition: color 0.2s;
+    }
+    .next-project:hover .next-title { color: var(--accent); }
+    .next-arrow {
+      font-size: 32px;
+      color: var(--accent);
+      transition: transform 0.2s;
+    }
+    .next-project:hover .next-arrow { transform: translateX(6px); }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .case-body { grid-template-columns: 1fr; }
+      .case-sidebar { position: static; }
+      .case-hero h1 { font-size: 32px; }
+      .stats-strip-inner { flex-wrap: wrap; }
+      .stat-item { flex: 1 1 40%; border-right: none; border-bottom: 1px solid var(--border); padding: 16px; }
+      .insight-cards, .plan-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Andrea López</a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link"><span class="es">Inicio</span><span class="en">Home</span></a>
+    <a href="index.html#projects" class="nav-link"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+    <a href="about.html" class="nav-link"><span class="es">Sobre mí</span><span class="en">About</span></a>
+    <button id="lang-toggle">EN</button>
+    <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" class="nav-cv">CV</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="case-hero">
+  <div class="case-hero-inner fade-in">
+    <div class="case-breadcrumb">
+      <a href="index.html"><span class="es">Inicio</span><span class="en">Home</span></a>
+      &nbsp;/&nbsp;
+      <a href="index.html#projects"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      &nbsp;/ FarmaUna
+    </div>
+    <h1>FarmaUna</h1>
+    <p class="case-hero-subtitle">
+      <span class="es">Nuevos planes de suscripción para reducir el abandono en una farmacia digital peruana.</span>
+      <span class="en">New subscription plans to reduce dropout in a Peruvian digital pharmacy.</span>
+    </p>
+    <div class="case-meta-row">
+      <div class="case-meta-item">
+        <div class="case-meta-label"><span class="es">Cliente</span><span class="en">Client</span></div>
+        <div class="case-meta-value">FarmaUna</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label"><span class="es">Año</span><span class="en">Year</span></div>
+        <div class="case-meta-value">2022</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label"><span class="es">Rol</span><span class="en">Role</span></div>
+        <div class="case-meta-value">UX Researcher · Product Designer</div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label"><span class="es">Industria</span><span class="en">Industry</span></div>
+        <div class="case-meta-value"><span class="es">Salud Digital</span><span class="en">Health Tech</span></div>
+      </div>
+      <div class="case-meta-item">
+        <div class="case-meta-label">Contexto</div>
+        <div class="case-meta-value">Via Va Students</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Stats strip -->
+<div class="stats-strip">
+  <div class="stats-strip-inner fade-in">
+    <div class="stat-item">
+      <div class="stat-number">62%</div>
+      <div class="stat-label"><span class="es">tasa de no renovación</span><span class="en">non-renewal rate</span></div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">156</div>
+      <div class="stat-label"><span class="es">encuestados</span><span class="en">respondents</span></div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3</div>
+      <div class="stat-label"><span class="es">planes diseñados</span><span class="en">plans designed</span></div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">87%</div>
+      <div class="stat-label"><span class="es">validación positiva</span><span class="en">positive validation</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Body -->
+<div class="case-body">
+
+  <!-- Sidebar -->
+  <aside class="case-sidebar">
+    <div class="sidebar-nav-title"><span class="es">Proceso</span><span class="en">Process</span></div>
+    <a href="#s00" class="sidebar-nav-item"><span class="sidebar-nav-num">00</span> <span class="es">Reto</span><span class="en">Challenge</span></a>
+    <a href="#s01" class="sidebar-nav-item"><span class="sidebar-nav-num">01</span> <span class="es">Investigación</span><span class="en">Research</span></a>
+    <a href="#s02" class="sidebar-nav-item"><span class="sidebar-nav-num">02</span> <span class="es">Definición</span><span class="en">Definition</span></a>
+    <a href="#s03" class="sidebar-nav-item"><span class="sidebar-nav-num">03</span> <span class="es">Diseño</span><span class="en">Design</span></a>
+    <a href="#s04" class="sidebar-nav-item"><span class="sidebar-nav-num">04</span> <span class="es">Testing</span><span class="en">Testing</span></a>
+    <a href="#s05" class="sidebar-nav-item"><span class="sidebar-nav-num">05</span> <span class="es">Resultados</span><span class="en">Results</span></a>
+
+    <div class="sidebar-tools">
+      <div class="tools-title">Tools</div>
+      <span class="tool-tag">Figma</span>
+      <span class="tool-tag">Miro</span>
+      <span class="tool-tag">Google Forms</span>
+      <span class="tool-tag"><span class="es">Entrevistas</span><span class="en">Interviews</span></span>
+    </div>
+  </aside>
+
+  <!-- Main sections -->
+  <main class="case-main">
+
+    <!-- Section 00 -->
+    <section id="s00" class="case-section fade-in">
+      <div class="section-num">00</div>
+      <h2 class="section-title"><span class="es">Reto y contexto</span><span class="en">Challenge & context</span></h2>
+      <p class="section-text">
+        <span class="es">FarmaUna es una farmacia digital peruana con un modelo de suscripción mensual para medicamentos. El principal problema: <strong>62% de los usuarios no renovaba su suscripción al mes siguiente</strong>. La compañía necesitaba entender por qué y diseñar nuevos planes que aumentaran la retención.</span>
+        <span class="en">FarmaUna is a Peruvian digital pharmacy with a monthly medication subscription model. The main problem: <strong>62% of users didn't renew their subscription the following month</strong>. The company needed to understand why and design new plans to increase retention.</span>
+      </p>
+    </section>
+
+    <!-- Section 01 -->
+    <section id="s01" class="case-section fade-in">
+      <div class="section-num">01</div>
+      <h2 class="section-title"><span class="es">Investigación</span><span class="en">Research</span></h2>
+      <p class="section-text">
+        <span class="es">Realizamos una investigación mixta con 156 encuestados y 12 entrevistas en profundidad para entender los motivadores de cancelación y las necesidades reales de los usuarios de FarmaUna.</span>
+        <span class="en">We conducted mixed research with 156 survey respondents and 12 in-depth interviews to understand cancellation drivers and the real needs of FarmaUna's users.</span>
+      </p>
+      <ul class="findings-list">
+        <li class="finding-item">
+          <div class="finding-num">01</div>
+          <div class="finding-text">
+            <span class="es">El precio era percibido como alto para usuarios que solo necesitaban medicamentos ocasionalmente — el plan único no se ajustaba a la variedad de necesidades.</span>
+            <span class="en">Price was perceived as high for users who only needed occasional medications — the single plan didn't fit the variety of needs.</span>
+          </div>
+        </li>
+        <li class="finding-item">
+          <div class="finding-num">02</div>
+          <div class="finding-text">
+            <span class="es">Los usuarios de mayor recurrencia querían beneficios adicionales (descuentos, atención preferencial) que el plan actual no ofrecía.</span>
+            <span class="en">High-frequency users wanted additional benefits (discounts, priority service) that the current plan didn't offer.</span>
+          </div>
+        </li>
+        <li class="finding-item">
+          <div class="finding-num">03</div>
+          <div class="finding-text">
+            <span class="es">La falta de comunicación sobre el valor del plan era un factor de abandono — muchos no recordaban qué incluía su suscripción.</span>
+            <span class="en">Lack of communication about the plan's value was a dropout factor — many didn't remember what their subscription included.</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 02 -->
+    <section id="s02" class="case-section fade-in">
+      <div class="section-num">02</div>
+      <h2 class="section-title"><span class="es">Definición</span><span class="en">Definition</span></h2>
+
+      <div class="hmw-box">
+        <div class="hmw-label">How Might We</div>
+        <div class="hmw-text">
+          <span class="es">¿Cómo podríamos diseñar planes de suscripción flexibles que se adapten a diferentes niveles de uso y percepción de valor, para reducir el abandono en FarmaUna?</span>
+          <span class="en">How might we design flexible subscription plans that adapt to different usage levels and value perception, to reduce dropout at FarmaUna?</span>
+        </div>
+      </div>
+
+      <p class="section-text">
+        <span class="es">Identificamos 3 perfiles de usuario basados en la frecuencia de compra y las necesidades expresadas en la investigación.</span>
+        <span class="en">We identified 3 user profiles based on purchase frequency and needs expressed in research.</span>
+      </p>
+
+      <div class="insight-cards">
+        <div class="insight-card">
+          <div class="insight-icon">🛒</div>
+          <div class="insight-type"><span class="es">Ocasional</span><span class="en">Occasional</span></div>
+          <div class="insight-freq">1–2 <span class="es">compras/mes</span><span class="en">purchases/mo</span></div>
+          <div class="insight-desc"><span class="es">Busca precio accesible sin comprometerse a un plan robusto.</span><span class="en">Looks for accessible price without committing to a robust plan.</span></div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">🔄</div>
+          <div class="insight-type"><span class="es">Regular</span><span class="en">Regular</span></div>
+          <div class="insight-freq">3–5 <span class="es">compras/mes</span><span class="en">purchases/mo</span></div>
+          <div class="insight-desc"><span class="es">Valora conveniencia y descuentos moderados en su farmacia habitual.</span><span class="en">Values convenience and moderate discounts at their regular pharmacy.</span></div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">⭐</div>
+          <div class="insight-type"><span class="es">Frecuente</span><span class="en">Frequent</span></div>
+          <div class="insight-freq">6+ <span class="es">compras/mes</span><span class="en">purchases/mo</span></div>
+          <div class="insight-desc"><span class="es">Quiere beneficios premium: entregas ilimitadas, atención prioritaria.</span><span class="en">Wants premium benefits: unlimited deliveries, priority service.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section id="s03" class="case-section fade-in">
+      <div class="section-num">03</div>
+      <h2 class="section-title"><span class="es">Diseño de planes</span><span class="en">Plan design</span></h2>
+      <p class="section-text">
+        <span class="es">Diseñamos 3 planes diferenciados basados en los perfiles de uso identificados en la investigación.</span>
+        <span class="en">We designed 3 differentiated plans based on the usage profiles identified in research.</span>
+      </p>
+
+      <div class="plan-cards">
+        <div class="plan-card">
+          <div class="plan-badge"><span class="es">Popular</span><span class="en">Popular</span></div>
+          <div class="plan-name"><span class="es">Plan Básico</span><span class="en">Basic Plan</span></div>
+          <div class="plan-price">S/. 19.90</div>
+          <div class="plan-period">/<span class="es">mes</span><span class="en">mo</span></div>
+          <div class="plan-desc"><span class="es">Para uso ocasional</span><span class="en">For occasional use</span></div>
+          <ul class="plan-features">
+            <li class="plan-feature"><span class="es">1 entrega gratuita</span><span class="en">1 free delivery</span></li>
+            <li class="plan-feature"><span class="es">Descuento 5%</span><span class="en">5% discount</span></li>
+            <li class="plan-feature"><span class="es">Acceso a app</span><span class="en">App access</span></li>
+          </ul>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-badge"><span class="es">Recomendado</span><span class="en">Recommended</span></div>
+          <div class="plan-name"><span class="es">Plan Estándar</span><span class="en">Standard Plan</span></div>
+          <div class="plan-price">S/. 34.90</div>
+          <div class="plan-period">/<span class="es">mes</span><span class="en">mo</span></div>
+          <div class="plan-desc"><span class="es">Para uso regular</span><span class="en">For regular use</span></div>
+          <ul class="plan-features">
+            <li class="plan-feature"><span class="es">3 entregas gratuitas</span><span class="en">3 free deliveries</span></li>
+            <li class="plan-feature"><span class="es">Descuento 10%</span><span class="en">10% discount</span></li>
+            <li class="plan-feature"><span class="es">Recetas digitales</span><span class="en">Digital prescriptions</span></li>
+          </ul>
+        </div>
+        <div class="plan-card">
+          <div class="plan-badge"><span class="es">Premium</span><span class="en">Premium</span></div>
+          <div class="plan-name"><span class="es">Plan Premium</span><span class="en">Premium Plan</span></div>
+          <div class="plan-price">S/. 59.90</div>
+          <div class="plan-period">/<span class="es">mes</span><span class="en">mo</span></div>
+          <div class="plan-desc"><span class="es">Para uso frecuente</span><span class="en">For frequent use</span></div>
+          <ul class="plan-features">
+            <li class="plan-feature"><span class="es">Entregas ilimitadas</span><span class="en">Unlimited deliveries</span></li>
+            <li class="plan-feature"><span class="es">Descuento 15%</span><span class="en">15% discount</span></li>
+            <li class="plan-feature"><span class="es">Atención prioritaria</span><span class="en">Priority service</span></li>
+            <li class="plan-feature"><span class="es">Seguro básico</span><span class="en">Basic insurance</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section id="s04" class="case-section fade-in">
+      <div class="section-num">04</div>
+      <h2 class="section-title"><span class="es">Prototipo y testing</span><span class="en">Prototype & testing</span></h2>
+      <p class="section-text">
+        <span class="es">Construimos prototipos de alta fidelidad en Figma y los validamos con 24 usuarios en 2 rondas de testing.</span>
+        <span class="en">We built high-fidelity prototypes in Figma and validated them with 24 users across 2 testing rounds.</span>
+      </p>
+
+      <div class="artifact-box">
+        <div class="artifact-icon">🎨</div>
+        <div>
+          <div class="artifact-title"><span class="es">Prototipo en Figma</span><span class="en">Figma Prototype</span></div>
+          <div class="artifact-desc"><span class="es">Flujo de selección y upgrade de plan con onboarding mejorado.</span><span class="en">Plan selection and upgrade flow with improved onboarding.</span></div>
+        </div>
+      </div>
+
+      <div class="artifact-box">
+        <div class="artifact-icon">🧪</div>
+        <div>
+          <div class="artifact-title"><span class="es">Testing de usabilidad</span><span class="en">Usability testing</span></div>
+          <div class="artifact-desc"><span class="es">2 rondas · 24 participantes · Enfocadas en comprensión del valor de cada plan.</span><span class="en">2 rounds · 24 participants · Focused on value comprehension of each plan.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 -->
+    <section id="s05" class="case-section fade-in">
+      <div class="section-num">05</div>
+      <h2 class="section-title"><span class="es">Resultados</span><span class="en">Results</span></h2>
+
+      <div class="result-banner">
+        <div class="result-banner-label"><span class="es">Impacto</span><span class="en">Impact</span></div>
+        <p class="result-banner-text">
+          <span class="es">La propuesta de los 3 planes fue validada positivamente por el 87% de los usuarios en testing. La arquitectura de precios fue adoptada por el equipo de producto como base para el roadmap de 2023.</span>
+          <span class="en">The 3-plan proposal was validated positively by 87% of users in testing. The pricing architecture was adopted by the product team as the basis for the 2023 roadmap.</span>
+        </p>
+      </div>
+
+      <div class="result-stats">
+        <div>
+          <div class="result-stat-number">87%</div>
+          <div class="result-stat-label"><span class="es">validación positiva</span><span class="en">positive validation</span></div>
+        </div>
+        <div>
+          <div class="result-stat-number">24</div>
+          <div class="result-stat-label"><span class="es">usuarios testeados</span><span class="en">users tested</span></div>
+        </div>
+        <div>
+          <div class="result-stat-number">3</div>
+          <div class="result-stat-label"><span class="es">planes validados</span><span class="en">plans validated</span></div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- Next project -->
+<a href="starmeup.html" class="next-project">
+  <div>
+    <div class="next-label"><span class="es">Siguiente proyecto</span><span class="en">Next project</span></div>
+    <div class="next-title">StarMeUp →</div>
+  </div>
+  <div class="next-arrow">→</div>
+</a>
+
+<footer>
+  <p style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px;">Andrea López</p>
+  <p style="color:#777;font-size:14px;margin-bottom:20px;">Senior Service Designer · DXD Specialist</p>
+  <p style="color:#555;font-size:12px;">© 2025 Andrea López</p>
+</footer>
+
+<script>
+  document.getElementById('lang-toggle').addEventListener('click', function() {
+    document.body.classList.toggle('lang-en');
+    this.textContent = document.body.classList.contains('lang-en') ? 'ES' : 'EN';
+  });
+  const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

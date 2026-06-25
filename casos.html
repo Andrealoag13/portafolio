@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casos Varios — Andrea López</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --dark: #111;
+      --text: #333;
+      --muted: #777;
+      --border: #e5e5e5;
+      --bg-alt: #f7f7f6;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: #fff;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* ─── NAV ─── */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 56px;
+    }
+    .top-nav .back-link {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s;
+    }
+    .top-nav .back-link:hover { color: var(--dark); }
+    .top-nav .nav-cases {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+    }
+    .top-nav .nav-cases a {
+      font-size: 12px;
+      font-family: 'Poppins', sans-serif;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 20px;
+      transition: background .2s, color .2s;
+    }
+    .top-nav .nav-cases a:hover {
+      background: var(--bg-alt);
+      color: var(--dark);
+    }
+
+    /* ─── HERO ─── */
+    .page-hero {
+      padding: 80px 40px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .page-hero .label {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 16px;
+    }
+    .page-hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .page-hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    /* ─── CASE SECTION ─── */
+    .case-section {
+      border-top: 1px solid var(--border);
+      padding: 80px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .case-section + .case-section {
+      margin-top: 0;
+    }
+
+    /* inner grid: meta sidebar + content */
+    .case-inner {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ─── SIDEBAR META ─── */
+    .case-meta {
+      position: sticky;
+      top: 72px;
+    }
+    .case-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .case-meta h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .meta-list { list-style: none; }
+    .meta-list li {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-list li strong {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ─── CONTENT ─── */
+    .case-content h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 32px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .case-content h3 .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .case-content h3:first-child { margin-top: 0; }
+
+    .case-content p {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    /* HMW box */
+    .hmw {
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin: 20px 0;
+    }
+    .hmw .hmw-label {
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-family: 'Poppins', sans-serif;
+      opacity: .7;
+      margin-bottom: 8px;
+    }
+    .hmw p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* insight grid */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .insight-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--bg-alt);
+    }
+    .insight-card .ic-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-family: 'Poppins', sans-serif;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .insight-card p {
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* process steps row */
+    .process-row {
+      display: flex;
+      gap: 0;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .process-step {
+      flex: 1;
+      padding: 14px 16px;
+      border-right: 1px solid var(--border);
+      font-size: 12px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .process-step:last-child { border-right: none; }
+    .process-step .ps-num {
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .process-step .ps-name {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 12px;
+    }
+    .process-step .ps-detail {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* result banner */
+    .result-banner {
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin: 24px 0;
+    }
+    .result-banner .rb-label {
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-family: 'Poppins', sans-serif;
+      opacity: .7;
+      margin-bottom: 10px;
+    }
+    .result-banner p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* stats */
+    .stats-row {
+      display: flex;
+      gap: 32px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-item .stat-val {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-item .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'Poppins', sans-serif;
+      margin-top: 4px;
+    }
+
+    /* case image */
+    .case-img {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 16px 0;
+      display: block;
+    }
+
+    /* findings list */
+    .findings-list {
+      list-style: none;
+      margin: 12px 0;
+    }
+    .findings-list li {
+      font-size: 14px;
+      color: var(--text);
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-alt);
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    /* quote */
+    .quote-box {
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      margin: 16px 0;
+      background: var(--bg-alt);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .quote-box p {
+      font-family: 'Poppins', sans-serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--dark);
+      margin: 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 40px;
+      text-align: center;
+    }
+    footer p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer a {
+      color: #5B4CFF;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ─── FADE IN ─── */
+    .fade-in { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .top-nav .nav-cases { display: none; }
+      .case-inner { grid-template-columns: 1fr; gap: 32px; }
+      .case-meta { position: static; }
+      .page-hero { padding: 48px 20px 40px; }
+      .case-section { padding: 56px 20px; }
+      .process-row { flex-direction: column; }
+      .process-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .process-step:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="top-nav">
+    <a href="index.html" class="back-link">← Portfolio</a>
+    <ul class="nav-cases">
+      <li><a href="#bci">BCI Agencias</a></li>
+      <li><a href="#pichincha">Banco Pichincha</a></li>
+      <li><a href="#itau-creditos">Itaú Créditos</a></li>
+      <li><a href="#itau-seguros">Itaú Seguros</a></li>
+      <li><a href="#itau-ahorro">Itaú Ahorro</a></li>
+      <li><a href="#serpost">Serpost App</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="page-hero fade-in">
+    <p class="label">Casos varios</p>
+    <h1>Proyectos seleccionados</h1>
+    <p>Una colección de seis proyectos de investigación, diseño y estrategia UX desarrollados para clientes del sector financiero y servicios.</p>
+  </header>
+
+  <!-- ══════════════════════════════════
+       CASO 01 — BCI AGENCIAS
+  ══════════════════════════════════ -->
+  <section id="bci" class="case-section fade-in" style="--accent: #0F5CA8;">
+    <div class="case-inner">
+
+      <aside class="case-meta">
+        <p class="case-num">01 / 06</p>
+        <h2>Rediseño de Agencias BCI</h2>
+        <ul class="meta-list">
+          <li><strong>Cliente</strong>BCI</li>
+          <li><strong>Sector</strong>Banca / Finanzas</li>
+          <li><strong>Tipo</strong>Diseño de servicio</li>
+          <li><strong>Disciplinas</strong>Research · Ideación · Prototipado</li>
+        </ul>
+        <span class="badge">Service Design</span>
+      </aside>
+
+      <div class="case-content">
+
+        <div class="hmw">
+          <p class="hmw-label">Nuestro reto</p>
+          <p>¿Cómo rediseñamos las agencias BCI para que sean más acordes al público actual?</p>
+        </div>
+
+        <h3><span class="step-num">01</span> Research</h3>
+        <p>Se realizó un análisis profundo del estado actual de las agencias, incluyendo benchmarking de sucursales de la competencia y mapeo del servicio existente. El equipo identificó brechas entre la experiencia ofrecida y las expectativas del usuario actual.</p>
+        <div class="insight-grid">
+          <div class="insight-card">
+            <p class="ic-label">Hallazgo</p>
+            <p>Análisis del mapa de servicio actual de las sucursales BCI</p>
+          </div>
+          <div class="insight-card">
+            <p class="ic-label">Benchmark</p>
+            <p>Relevamiento de agencias de la competencia y mejores prácticas del sector</p>
+          </div>
+          <div class="insight-card">
+            <p class="ic-label">Pregunta clave</p>
+            <p>¿Por qué la gente prefiere visitar la sucursal? Motivaciones y expectativas</p>
+          </div>
+        </div>
+
+        <h3><span class="step-num">02</span> Definición</h3>
+        <p>A partir del research se definió el volumen de visitas por tipo de necesidad y se construyó una pirámide de necesidades para priorizar qué aspectos rediseñar. Se elaboraron personas representativas de los distintos perfiles de visitantes a las agencias.</p>
+        <ul class="findings-list">
+          <li>Mapeo de cuántas personas entran a la sucursal y con qué propósito</li>
+          <li>Pirámide de necesidades: operativos, consultas, gestiones complejas</li>
+          <li>Construcción de personas: perfiles de clientes frecuentes de agencia</li>
+          <li>Identificación del tipo de experiencia esperada según perfil</li>
+        </ul>
+
+        <h3><span class="step-num">03</span> Ideación</h3>
+        <p>El equipo desarrolló múltiples conceptos de re-imaginación del espacio físico a través de moodboards que exploraron distintas atmósferas, paletas cromáticas y configuraciones de atención. Se evaluaron propuestas que equilibraran eficiencia operativa y calidez humana.</p>
+
+        <h3><span class="step-num">04</span> Prototipado</h3>
+        <p>Se definió una propuesta de valor clara para la nueva agencia y se tradujo en elementos concretos del espacio: distribución, señalética, zonas de autogestión y áreas de atención especializada. Se evaluó cómo cada decisión de diseño se reflejaría en la experiencia del cliente.</p>
+
+        <h3><span class="step-num">05</span> MVP y resultados</h3>
+        <p>Se implementó la nueva propuesta en agencias piloto utilizando el Canvas Blue Ocean para identificar qué eliminar, reducir, aumentar y crear. Los resultados fueron validados con clientes reales en las nuevas sucursales.</p>
+        <div class="result-banner">
+          <p class="rb-label">Resultado</p>
+          <p>"Qué dicen los clientes de la nueva sucursal" — Validación positiva del concepto con usuarios reales en el espacio rediseñado.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CASO 02 — BANCO PICHINCHA
+  ══════════════════════════════════ -->
+  <section id="pichincha" class="case-section fade-in" style="--accent: #C08000;">
+    <div class="case-inner">
+
+      <aside class="case-meta">
+        <p class="case-num">02 / 06</p>
+        <h2>Agencias V4 — Banco Pichincha</h2>
+        <ul class="meta-list">
+          <li><strong>Cliente</strong>Banco Pichincha</li>
+          <li><strong>Sector</strong>Banca</li>
+          <li><strong>Tipo</strong>Reconstitución de agencias</li>
+          <li><strong>Disciplinas</strong>Research · Co-creación · Prototipado</li>
+        </ul>
+        <span class="badge">Service Design</span>
+      </aside>
+
+      <div class="case-content">
+
+        <div class="hmw">
+          <p class="hmw-label">Design Challenge</p>
+          <p>¿Cómo crear un modelo de agencia mucho más rentable y acorde con los nuevos residentes? ¿Cómo convertir la agencia en un canal de negocio para el banco y para los clientes?</p>
+        </div>
+
+        <h3><span class="step-num">01</span> Research</h3>
+        <p>Se realizaron entrevistas y encuestas para identificar los atributos más valorados por los usuarios en su experiencia de agencia. El análisis arrojó dos dimensiones críticas: <strong>comodidad</strong> y <strong>atención</strong>.</p>
+        <div class="insight-grid">
+          <div class="insight-card">
+            <p class="ic-label">Dimensión 1</p>
+            <p><strong>Comodidad</strong> — Infraestructura, acceso, tiempos de espera y ambiente físico</p>
+          </div>
+          <div class="insight-card">
+            <p class="ic-label">Dimensión 2</p>
+            <p><strong>Atención</strong> — Calidad del servicio, resolución de consultas y trato del personal</p>
+          </div>
+        </div>
+
+        <h3><span class="step-num">02</span> Definición</h3>
+        <p>A partir del research se elaboraron insights accionables, se identificaron los distintos tipos de clientes que visitan la agencia y se construyeron modelos de comportamiento para orientar el rediseño.</p>
+        <ul class="findings-list">
+          <li><strong>Insights:</strong> principales fricciones y oportunidades detectadas en la experiencia de agencia</li>
+          <li><strong>Tipos de clientes:</strong> segmentación por frecuencia de visita, tipo de trámite y nivel digital</li>
+          <li><strong>Modelos:</strong> pirámide de necesidades y patrones de comportamiento por perfil</li>
+        </ul>
+
+        <h3><span class="step-num">03</span> Ideación</h3>
+        <p>Se realizó un taller de co-creación con colaboradores internos del banco para generar ideas desde adentro de la organización. Se priorizaron las características de la experiencia de agencia más relevantes para clientes, usando una matriz de priorización colaborativa.</p>
+
+        <h3><span class="step-num">04</span> Prototipado</h3>
+        <p>Se desarrollaron múltiples propuestas conceptuales para el nuevo modelo de agencia, abarcando desde la distribución del espacio hasta los flujos de atención. Cada propuesta fue evaluada en términos de viabilidad operativa e impacto en experiencia del cliente.</p>
+
+        <h3><span class="step-num">05</span> MVP y resultados</h3>
+        <div class="quote-box">
+          <p>"Banco Pichincha anuncia atributos enfocados en la digitalización en sus sucursales para potenciar la experiencia del cliente."</p>
+        </div>
+        <p>El proyecto culminó con el anuncio oficial del banco de un nuevo modelo de sucursales con foco en digitalización, validando la propuesta desarrollada durante el proceso de diseño.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CASO 03 — ITAÚ CRÉDITOS
+  ══════════════════════════════════ -->
+  <section id="itau-creditos" class="case-section fade-in" style="--accent: #E05A00;">
+    <div class="case-inner">
+
+      <aside class="case-meta">
+        <p class="case-num">03 / 06</p>
+        <h2>Nueva propuesta de créditos — Itaú</h2>
+        <ul class="meta-list">
+          <li><strong>Cliente</strong>Itaú / BCI Finbrick</li>
+          <li><strong>Sector</strong>Fintech / Banca</li>
+          <li><strong>Tipo</strong>Diseño de landing page</li>
+          <li><strong>Disciplinas</strong>UX · UI · Prototipado</li>
+        </ul>
+        <span class="badge">UX / UI</span>
+      </aside>
+
+      <div class="case-content">
+
+        <p>El equipo del BCI Finbrick necesitaba una landing page que pudiera probarse junto a casuísticas reales del negocio. Se creó un prototipo en Figma para testear con usuarios antes de desarrollar la versión final.</p>
+
+        <h3><span class="step-num">01</span> Creación de la landing</h3>
+        <p>Se diseñó un prototipo en Figma estructurado para comunicar claramente la propuesta de valor del producto de crédito. La propuesta central era:</p>
+        <div class="hmw">
+          <p class="hmw-label">Propuesta de valor</p>
+          <p>¿Recupera tu dinero, mientras pagas tu crédito?</p>
+        </div>
+        <p>El prototipo inicial incluyó secciones clave de la landing: beneficios del producto, comparativa de opciones disponibles, proceso de solicitud, y un bloque de preguntas frecuentes. El diseño fue en escala de grises para enfocarse en la arquitectura de información antes que en la estética.</p>
+        <ul class="findings-list">
+          <li>¿Es qué consiste el endoso de un seguro vida a una entidad financiera? — Sección explicativa</li>
+          <li>¿Qué beneficios obtienes al endosar una póliza de vida? — Propuesta de valor detallada</li>
+          <li>¿Cuánto puedes ganar al endosar tu crédito? — Calculadora o tabla de opciones</li>
+          <li>Ingresa tus datos y te ayudamos con el proceso — CTA y formulario de contacto</li>
+          <li>¿Tienes dudas en el proceso de endoso? — Preguntas frecuentes</li>
+        </ul>
+
+        <h3><span class="step-num">02</span> Nueva imagen</h3>
+        <p>Se tomó un feedback positivo de la propuesta con algunos cambios. Se construyó una versión más visual y atractiva, con los colores corporativos y componentes visuales que hacen más sencilla la experiencia. El equipo de diseño, junto al de desarrollo, logró traducir la propuesta en código.</p>
+        <p>La versión final incorporó fotografía de personas, color de marca, iconografía y una jerarquía visual más clara, manteniendo la estructura probada en el wireframe.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CASO 04 — ITAÚ SEGUROS
+  ══════════════════════════════════ -->
+  <section id="itau-seguros" class="case-section fade-in" style="--accent: #7B2D8B;">
+    <div class="case-inner">
+
+      <aside class="case-meta">
+        <p class="case-num">04 / 06</p>
+        <h2>Nueva propuesta Freemium — Itaú</h2>
+        <ul class="meta-list">
+          <li><strong>Cliente</strong>Itaú</li>
+          <li><strong>Sector</strong>Seguros / Fintech</li>
+          <li><strong>Tipo</strong>Landing page — Plan vida gratuito</li>
+          <li><strong>Disciplinas</strong>UX · UI · Prototipado</li>
+        </ul>
+        <span class="badge">UX / UI</span>
+      </aside>
+
+      <div class="case-content">
+
+        <p>Similar al caso de créditos, el equipo necesitaba prototipar y testear una landing para un nuevo producto: un seguro de vida gratuito asociado a créditos activos. El desafío era comunicar claramente una propuesta de valor poco convencional.</p>
+
+        <h3><span class="step-num">01</span> Creación de la landing</h3>
+        <div class="hmw">
+          <p class="hmw-label">Propuesta de valor</p>
+          <p>Ahorra de manera gratuita a un seguro de vida</p>
+        </div>
+        <p>Se diseñó un prototipo en wireframe que estructuraba la propuesta en bloques comprensibles para el usuario. Las secciones principales cubrían:</p>
+        <ul class="findings-list">
+          <li>¿Una vida segura te lo da a opciones — Comparativa de planes disponibles</li>
+          <li>Control de los tipos de seguros de vida accesibles para ti — Tabla comparativa</li>
+          <li>¿Quieres participar? — CTA con criterios de elegibilidad</li>
+          <li>¿Cómo puedes participar? — Pasos del proceso</li>
+        </ul>
+
+        <h3><span class="step-num">02</span> Nueva imagen — Plan Vida Gratuito</h3>
+        <p>Se recibió feedback positivo del wireframe con algunos ajustes. Se creó una versión con mayor riqueza visual incorporando gradientes, ilustraciones y la paleta cromática de la marca. El resultado fue una landing que lograra transmitir confianza y sencillez simultáneamente.</p>
+        <p>La versión final del "Plan Vida Gratuito" incluyó: hero con propuesta clara, sección de beneficios, proceso simplificado, preguntas frecuentes, y un footer de contacto. Siempre vamos contigo.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CASO 05 — ITAÚ AHORRO
+  ══════════════════════════════════ -->
+  <section id="itau-ahorro" class="case-section fade-in" style="--accent: #C0175C;">
+    <div class="case-inner">
+
+      <aside class="case-meta">
+        <p class="case-num">05 / 06</p>
+        <h2>Nueva propuesta de ahorro — Itaú</h2>
+        <ul class="meta-list">
+          <li><strong>Cliente</strong>Itaú</li>
+          <li><strong>Sector</strong>Banca / Fintech</li>
+          <li><strong>Tipo</strong>UX Research + Campaña digital</li>
+          <li><strong>Fecha</strong>Marzo 2023</li>
+          <li><strong>Disciplinas</strong>Research · Estrategia · UX · Campaña</li>
+        </ul>
+        <span class="badge">UX Research</span>
+      </aside>
+
+      <div class="case-content">
+
+        <div class="hmw">
+          <p class="hmw-label">Nuestro reto</p>
+          <p>¿Cómo crear una experiencia simple y atractiva, con nuestra manera de vida, para los usuarios con un crédito en el sistema financiero?</p>
+        </div>
+
+        <h3><span class="step-num">01</span> Research</h3>
+        <p>El proceso comenzó con desk research y encuestas cuantitativas, complementadas con investigación cualitativa. Se analizaron dos dimensiones del comportamiento del usuario:</p>
+        <div class="insight-grid">
+          <div class="insight-card">
+            <p class="ic-label">Hallazgos cualitativos</p>
+            <p><strong>Comparar al usuario:</strong> cómo los usuarios evalúan opciones y toman decisiones financieras</p>
+          </div>
+          <div class="insight-card">
+            <p class="ic-label">Hallazgos cualitativos</p>
+            <p><strong>Mystery Shopper:</strong> análisis de la experiencia de usuario en competidores directos</p>
+          </div>
+        </div>
+
+        <h3><span class="step-num">02</span> Definición</h3>
+        <p>Con los hallazgos del research se construyeron artefactos de definición para alinear al equipo y orientar las decisiones de diseño:</p>
+        <ul class="findings-list">
+          <li><strong>Insights:</strong> patrones de comportamiento y motivaciones del usuario al momento de ahorrar</li>
+          <li><strong>User Personas:</strong> representaciones detalladas de los perfiles objetivo con sus necesidades y contextos</li>
+          <li><strong>Propuesta de valor:</strong> articulación del diferencial del producto para el segmento definido</li>
+          <li><strong>Pirámide de necesidades:</strong> jerarquización de qué satisfacer primero para generar confianza</li>
+        </ul>
+
+        <h3><span class="step-num">03</span> Ideación</h3>
+        <p>Se exploraron dos escenarios de experiencia para el producto: uno completamente digital y otro phygital (combinación digital-presencial). Por cada escenario se mapearon los touchpoints y actores involucrados.</p>
+        <div class="insight-grid">
+          <div class="insight-card">
+            <p class="ic-label">Escenario Digital</p>
+            <p>Flujo 100% online desde la adquisición hasta la gestión del producto de ahorro</p>
+          </div>
+          <div class="insight-card">
+            <p class="ic-label">Escenario Phygital</p>
+            <p>Combinación de puntos de contacto físicos y digitales para maximizar conversión</p>
+          </div>
+        </div>
+
+        <h3><span class="step-num">04</span> Prototipado y testing</h3>
+        <p>Se priorizaron ideas usando una matriz de impacto vs. esfuerzo. El equipo definió los objetivos de los testeos y los supuestos a validar, se construyeron prototipos y se realizaron sesiones de testing con usuarios reales.</p>
+
+        <h3><span class="step-num">05</span> MVP y resultados</h3>
+        <p>El MVP tomó dos formas paralelas: una pauta digital y una landing page informativa. Se midió el desempeño de ambas piezas y se iteró sobre los hallazgos.</p>
+        <div class="stats-row">
+          <div class="stat-item">
+            <p class="stat-val">225</p>
+            <p class="stat-label">Leads generados</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-val">10</p>
+            <p class="stat-label">Ventas directas</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-val">15</p>
+            <p class="stat-label">Activadas</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-val">$85K</p>
+            <p class="stat-label">Generado por la Zona Integrada</p>
+          </div>
+        </div>
+        <div class="result-banner">
+          <p class="rb-label">Resultado destacado</p>
+          <p>Fuimos la primera campaña informativa que no sólo ha generado leads, sino que también CONVIRTIÓ.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CASO 06 — SERPOST APP
+  ══════════════════════════════════ -->
+  <section id="serpost" class="case-section fade-in" style="--accent: #1A3A8F;">
+    <div class="case-inner">
+
+      <aside class="case-meta">
+        <p class="case-num">06 / 06</p>
+        <h2>Serpost App</h2>
+        <ul class="meta-list">
+          <li><strong>Cliente</strong>Serpost (Servicio Postal del Perú)</li>
+          <li><strong>Sector</strong>Logística / Servicios</li>
+          <li><strong>Tipo</strong>Diseño de producto mobile</li>
+          <li><strong>Año</strong>2024</li>
+          <li><strong>Disciplinas</strong>UX Research · IA · Wireframing · Testing · UI</li>
+        </ul>
+        <span class="badge">Proyecto Real</span>
+      </aside>
+
+      <div class="case-content">
+
+        <h3><span class="step-num">00</span> Contexto</h3>
+        <p>Serpost es el servicio postal oficial del Perú. El proyecto nació a partir de la necesidad de diseñar una aplicación móvil que modernizara la experiencia de envío y seguimiento de paquetes, poniendo al usuario en el centro del proceso.</p>
+
+        <h3><span class="step-num">01</span> ¿Qué dicen los usuarios?</h3>
+        <p>Se relevaron las principales percepciones y puntos de dolor que los usuarios tienen con el servicio postal actual. Los hallazgos revelaron fricciones significativas en el proceso de envío y tracking de encomiendas.</p>
+        <ul class="findings-list">
+          <li>Dificultad para hacer seguimiento de paquetes en tiempo real</li>
+          <li>Falta de transparencia en los estados y tiempos de entrega</li>
+          <li>Procesos manuales y presenciales que podrían digitalizarse</li>
+          <li>Desconocimiento de los servicios disponibles y sus diferencias</li>
+        </ul>
+
+        <h3><span class="step-num">02</span> Definición</h3>
+        <p>Se construyó la persona principal del proyecto: <strong>Mario Cárdenas</strong>, un usuario peruano que necesita enviar paquetes con frecuencia y requiere visibilidad del proceso. A partir de la persona se mapeó el viaje completo del usuario, identificando momentos clave y oportunidades de intervención.</p>
+        <div class="insight-grid">
+          <div class="insight-card">
+            <p class="ic-label">Persona</p>
+            <p>Mario Cárdenas — Usuario frecuente de servicios postales, busca confiabilidad y visibilidad</p>
+          </div>
+          <div class="insight-card">
+            <p class="ic-label">User Journey</p>
+            <p>Mapeo de touchpoints desde la preparación del envío hasta la recepción y confirmación</p>
+          </div>
+          <div class="insight-card">
+            <p class="ic-label">IA</p>
+            <p>Estructura de la solución con lógica de flujos y árbol de decisiones para los distintos ICA</p>
+          </div>
+        </div>
+
+        <div class="hmw">
+          <p class="hmw-label">Un problema que resuelven</p>
+          <p>¿Cómo simplificamos el proceso de envío y seguimiento de paquetes para que los usuarios de Serpost recuperen la confianza en el servicio postal?</p>
+        </div>
+
+        <h3><span class="step-num">03</span> Proceso de diseño</h3>
+        <div class="process-row">
+          <div class="process-step">
+            <p class="ps-num">01</p>
+            <p class="ps-name">Wireframes de baja</p>
+            <p class="ps-detail">Estructura básica de flujos y pantallas principales</p>
+          </div>
+          <div class="process-step">
+            <p class="ps-num">02</p>
+            <p class="ps-name">Benchmark</p>
+            <p class="ps-detail">Análisis de PostalPerú, DHL y otras apps logísticas</p>
+          </div>
+          <div class="process-step">
+            <p class="ps-num">03</p>
+            <p class="ps-name">Wireframes de medio</p>
+            <p class="ps-detail">Propuesta con mayor detalle de interacción</p>
+          </div>
+          <div class="process-step">
+            <p class="ps-num">04</p>
+            <p class="ps-name">Testing con usuarios</p>
+            <p class="ps-detail">Validación con usuarios reales y ajustes</p>
+          </div>
+          <div class="process-step">
+            <p class="ps-num">05</p>
+            <p class="ps-name">Moodboard + UNIF</p>
+            <p class="ps-detail">Dirección visual y sistema de diseño</p>
+          </div>
+        </div>
+
+        <h3><span class="step-num">04</span> Sistema de diseño — UNIF</h3>
+        <p>Se definió el sistema de diseño <strong>UNIF</strong> para la aplicación, estableciendo la paleta cromática, tipografía, componentes base y patrones de interacción. El sistema garantiza consistencia visual y escalabilidad del producto.</p>
+
+        <h3><span class="step-num">05</span> Wireframes en alta</h3>
+        <p>Los wireframes de alta fidelidad incorporaron el sistema UNIF y mostraron el flujo completo de la aplicación. Las pantallas finales cubrieron: onboarding, home con tracking, flujo de envío, historial de paquetes y perfil de usuario.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>¿Trabajamos juntos? <a href="mailto:andlopez@baufest.com">andlopez@baufest.com</a></p>
+    <p style="margin-top:8px; font-size:12px;">Andrea López Portfolio · 2026</p>
+  </footer>
+
+  <script>
+    // Fade-in observer
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

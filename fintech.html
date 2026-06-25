@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Now, Pay Later — Research · Andrea López</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Karla:wght@400;500&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #07a34f;
+      --dark: #111;
+      --text: #333;
+      --muted: #777;
+      --border: #e5e5e5;
+      --accent: #283593;
+    }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      color: var(--text);
+      background: #fff;
+    }
+
+    a { text-decoration: none; color: var(--dark); }
+
+    /* ---- Bilingual toggle ---- */
+    span.en { display: none; }
+    div.en { display: none; }
+    p.en { display: none; }
+
+    body.lang-en span.es { display: none; }
+    body.lang-en span.en { display: inline; }
+    body.lang-en div.es { display: none; }
+    body.lang-en div.en { display: block; }
+    body.lang-en p.es { display: none; }
+    body.lang-en p.en { display: block; }
+
+    /* findings list bilingual */
+    .findings-list li.es { display: flex; }
+    .findings-list li.en { display: none; }
+    body.lang-en .findings-list li.es { display: none; }
+    body.lang-en .findings-list li.en { display: flex; }
+
+    /* ---- Fade-in ---- */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ---- Process sections ---- */
+    .process-section { border-top: 1px solid var(--border); padding: 64px 24px; }
+    .process-inner { max-width: 900px; margin: 0 auto; }
+    .section-num { font-family: 'Epilogue', sans-serif; font-size: 96px; font-weight: 700; color: var(--accent); opacity: 0.08; line-height: 1; margin-bottom: -32px; }
+    .section-divider { height: 4px; background: var(--green); border-radius: 2px; max-width: 48px; margin-bottom: 20px; }
+    .section-heading { font-family: 'Epilogue', sans-serif; font-size: 28px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+    .section-text { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+
+    /* ---- Insight grids ---- */
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    .insight-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .insight-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 20px; }
+    .insight-card-icon { font-size: 22px; margin-bottom: 10px; }
+    .insight-card-title { font-family: 'Epilogue', sans-serif; font-weight: 700; font-size: 15px; color: #111; margin-bottom: 8px; }
+    .insight-card-text { font-size: 13px; color: #555; line-height: 1.65; }
+
+    /* ---- Quote box ---- */
+    .quote-box { background: #f8f8f8; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 24px 28px; margin: 24px 0; }
+    .quote-text { font-size: 16px; font-style: italic; color: #333; line-height: 1.7; margin-bottom: 10px; }
+    .quote-attr { font-size: 13px; color: #777; font-weight: 600; }
+
+    /* ---- Stats row ---- */
+    .stats-row { display: flex; margin: 24px 0; background: #f8f8f8; border-radius: 12px; overflow: hidden; }
+    .stat-item { flex: 1; text-align: center; padding: 28px 16px; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Epilogue', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 13px; color: #555; margin-top: 6px; line-height: 1.4; }
+
+    /* ---- HMW box ---- */
+    .hmw-box { background: var(--accent); color: #fff; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .hmw-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 12px; }
+    .hmw-text { font-family: 'Epilogue', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.4; }
+
+    /* ---- Artifact box ---- */
+    .artifact-box { background: #f8f8f8; border-radius: 12px; padding: 20px 24px; margin: 12px 0; display: flex; align-items: flex-start; gap: 16px; }
+    .artifact-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .artifact-title { font-family: 'Epilogue', sans-serif; font-weight: 700; font-size: 15px; color: #111; margin-bottom: 6px; }
+    .artifact-text { font-size: 13px; color: #555; line-height: 1.6; }
+
+    /* ---- Findings list ---- */
+    .findings-list { list-style: none; margin: 20px 0; padding: 0; }
+    .findings-list li { align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0f0f0; }
+    .findings-list li:last-child { border-bottom: none; }
+    .finding-num { font-family: 'Epilogue', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent); opacity: 0.4; flex-shrink: 0; width: 32px; }
+    .finding-text { font-size: 14px; color: #444; line-height: 1.65; }
+
+    /* ---- Result banner ---- */
+    .result-banner { background: var(--accent); color: #fff; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .result-title { font-family: 'Epilogue', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .result-text { font-size: 14px; opacity: 0.9; line-height: 1.8; }
+
+    /* ---- Hero ---- */
+    .hero {
+      background: var(--accent);
+      padding: 120px 24px 64px;
+      color: #fff;
+    }
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Epilogue', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero-subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.75;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      opacity: 0.88;
+      max-width: 600px;
+    }
+
+    /* ---- Layout: main content + sidebar ---- */
+    .content-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .main-content { min-width: 0; }
+
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .sidebar-title {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .sidebar-item {
+      margin-bottom: 18px;
+    }
+    .sidebar-label {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .sidebar-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    /* ---- Next project ---- */
+    .next-project {
+      text-align: center;
+      background: #f8f8f8;
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .next-project a {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .next-project a:hover { opacity: 0.7; }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-family: 'Karla', sans-serif;
+    }
+
+    /* ---- Mobile ---- */
+    @media (max-width: 768px) {
+      .content-wrapper {
+        grid-template-columns: 1fr;
+        padding: 24px 16px;
+      }
+      .sidebar {
+        position: static;
+        order: -1;
+      }
+      .insight-grid { grid-template-columns: 1fr; }
+      .insight-grid-2 { grid-template-columns: 1fr; }
+      .stats-row { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+      .hmw-text { font-size: 17px; }
+      .section-num { font-size: 60px; }
+      .process-section { padding: 40px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="index.html" style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:18px;color:var(--dark);text-decoration:none;">Andrea López</a>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <a href="index.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;color:var(--dark);"><span class="es">← Inicio</span><span class="en">← Home</span></a>
+      <a href="about.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;color:var(--dark);"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <button id="lang-toggle" style="border:1.5px solid var(--border);padding:5px 13px;border-radius:6px;cursor:pointer;background:transparent;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:#777;">EN</button>
+      <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" style="background:var(--green);color:#fff;padding:9px 18px;border-radius:8px;font-weight:600;font-size:13px;font-family:'Poppins',sans-serif;text-decoration:none;">CV</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner fade-in">
+      <div class="hero-tag">2022 · Fintech / BNPL</div>
+      <h1 class="hero-title">Buy Now, Pay Later — Research</h1>
+      <div class="hero-subtitle">IN Fintech · Nural</div>
+      <p class="hero-desc es">Investigación cuantitativa sobre el estado del modelo Buy Now, Pay Later en Latinoamérica — barreras, adopción y oportunidades de diseño.</p>
+      <p class="hero-desc en">Quantitative research on the state of the Buy Now, Pay Later model in Latin America — barriers, adoption, and design opportunities.</p>
+    </div>
+  </section>
+
+  <!-- CONTENT WRAPPER -->
+  <div class="content-wrapper">
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- Section 00: Reto / Challenge -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">00</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading"><span class="es">Reto</span><span class="en">Challenge</span></h2>
+          <p class="section-text es">IN Fintech, a través de Nural, encargó una investigación para entender el estado actual del modelo Buy Now, Pay Later (BNPL) en Latinoamérica — quiénes lo usan, por qué lo adoptan o rechazan, y cuáles son las barreras para su crecimiento regional.</p>
+          <p class="section-text en">IN Fintech, through Nural, commissioned research to understand the current state of the Buy Now, Pay Later (BNPL) model in Latin America — who uses it, why they adopt or reject it, and what the barriers are to regional growth.</p>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-num">412</div>
+              <div class="stat-label"><span class="es">encuestados</span><span class="en">respondents</span></div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4</div>
+              <div class="stat-label"><span class="es">países</span><span class="en">countries</span></div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">2</div>
+              <div class="stat-label"><span class="es">etapas de investigación</span><span class="en">research phases</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 01: Metodología / Methodology -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">01</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading"><span class="es">Metodología</span><span class="en">Methodology</span></h2>
+          <p class="section-text es">Diseñamos una investigación en dos etapas: primero investigación secundaria (desk research) sobre el mercado BNPL en LATAM, y luego una encuesta cuantitativa en 4 países.</p>
+          <p class="section-text en">We designed a two-stage research: first secondary research (desk research) on the BNPL market in LATAM, then a quantitative survey across 4 countries.</p>
+          <div class="insight-grid-2">
+            <div class="insight-card">
+              <div class="insight-card-icon">🇦🇷</div>
+              <div class="insight-card-title">Argentina</div>
+              <div class="insight-card-text"><span class="es">Awareness 72%, Adopción 31%</span><span class="en">Awareness 72%, Adoption 31%</span></div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">🇲🇽</div>
+              <div class="insight-card-title">México</div>
+              <div class="insight-card-text"><span class="es">Awareness 78%, Adopción 28%</span><span class="en">Awareness 78%, Adoption 28%</span></div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">🇨🇴</div>
+              <div class="insight-card-title">Colombia</div>
+              <div class="insight-card-text"><span class="es">Awareness 65%, Adopción 18%</span><span class="en">Awareness 65%, Adoption 18%</span></div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">🇵🇪</div>
+              <div class="insight-card-title">Perú</div>
+              <div class="insight-card-text"><span class="es">Awareness 55%, Adopción 12%</span><span class="en">Awareness 55%, Adoption 12%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 02: Hallazgos principales / Main Findings -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">02</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading"><span class="es">Hallazgos principales</span><span class="en">Main Findings</span></h2>
+          <ul class="findings-list">
+            <li class="es">
+              <span class="finding-num">01</span>
+              <span class="finding-text">La desconfianza en el sistema financiero es la principal barrera de adopción — los usuarios LATAM asocian BNPL con endeudamiento irresponsable.</span>
+            </li>
+            <li class="en">
+              <span class="finding-num">01</span>
+              <span class="finding-text">Distrust of the financial system is the main adoption barrier — LATAM users associate BNPL with irresponsible debt.</span>
+            </li>
+            <li class="es">
+              <span class="finding-num">02</span>
+              <span class="finding-text">Los usuarios que SÍ adoptan BNPL lo usan principalmente para compras de tecnología y moda — tickets entre $50-$300 USD.</span>
+            </li>
+            <li class="en">
+              <span class="finding-num">02</span>
+              <span class="finding-text">Users who DO adopt BNPL use it mainly for technology and fashion purchases — tickets between $50-$300 USD.</span>
+            </li>
+            <li class="es">
+              <span class="finding-num">03</span>
+              <span class="finding-text">La transparencia en las condiciones (cuotas, tasas de interés, penalidades) es el factor #1 que generaría mayor adopción.</span>
+            </li>
+            <li class="en">
+              <span class="finding-num">03</span>
+              <span class="finding-text">Transparency in conditions (installments, interest rates, penalties) is the #1 factor that would drive greater adoption.</span>
+            </li>
+            <li class="es">
+              <span class="finding-num">04</span>
+              <span class="finding-text">Los millennials de clase media urbana son el segmento con mayor propensión a adoptar BNPL — especialmente en Argentina y México.</span>
+            </li>
+            <li class="en">
+              <span class="finding-num">04</span>
+              <span class="finding-text">Urban middle-class millennials are the segment most likely to adopt BNPL — especially in Argentina and Mexico.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 03: Oportunidades por país / Opportunities by Country -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">03</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading"><span class="es">Oportunidades por país</span><span class="en">Opportunities by Country</span></h2>
+          <div class="hmw-box">
+            <div class="hmw-label">How Might We</div>
+            <div class="hmw-text es">¿Cómo podríamos diseñar una experiencia BNPL que genere confianza en usuarios latinoamericanos escépticos al crédito informal, mostrando transparencia total en condiciones y apelando a sus hábitos de compra locales?</div>
+            <div class="hmw-text en">How might we design a BNPL experience that builds trust among Latin American users skeptical of informal credit, by showing full transparency in conditions and appealing to their local shopping habits?</div>
+          </div>
+          <div class="insight-grid-2">
+            <div class="insight-card">
+              <div class="insight-card-icon">🔍</div>
+              <div class="insight-card-title"><span class="es">Transparencia radical</span><span class="en">Radical Transparency</span></div>
+              <div class="insight-card-text">
+                <span class="es">Mostrar condiciones, cuotas y tasas de interés de forma clara y sin letra pequeña</span>
+                <span class="en">Show conditions, installments, and interest rates clearly with no fine print</span>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">🛒</div>
+              <div class="insight-card-title"><span class="es">Tickets pequeños como entry point</span><span class="en">Small tickets as entry point</span></div>
+              <div class="insight-card-text">
+                <span class="es">Empezar con compras de $30-$80 USD reduce la percepción de riesgo y genera confianza</span>
+                <span class="en">Starting with $30-$80 USD purchases reduces risk perception and builds trust</span>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">🗣️</div>
+              <div class="insight-card-title"><span class="es">Lenguaje local y cercano</span><span class="en">Local and familiar language</span></div>
+              <div class="insight-card-text">
+                <span class="es">Evitar términos financieros formales — usar el lenguaje natural de cada país</span>
+                <span class="en">Avoid formal financial terms — use the natural language of each country</span>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-card-icon">⭐</div>
+              <div class="insight-card-title"><span class="es">Social proof y testimoniales</span><span class="en">Social proof and testimonials</span></div>
+              <div class="insight-card-text">
+                <span class="es">Los usuarios de LATAM confían más en recomendaciones de pares que en comunicación institucional</span>
+                <span class="en">LATAM users trust peer recommendations more than institutional communication</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 04: Entregables / Deliverables -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">04</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading"><span class="es">Entregables</span><span class="en">Deliverables</span></h2>
+          <div class="artifact-box">
+            <div class="artifact-icon">📄</div>
+            <div>
+              <div class="artifact-title">Research Report</div>
+              <div class="artifact-text">
+                <span class="es">32 páginas con hallazgos por país, segmentos de usuarios y oportunidades de diseño</span>
+                <span class="en">32 pages with findings by country, user segments, and design opportunities</span>
+              </div>
+            </div>
+          </div>
+          <div class="artifact-box">
+            <div class="artifact-icon">🗺️</div>
+            <div>
+              <div class="artifact-title"><span class="es">Mapa de oportunidades BNPL LATAM</span><span class="en">BNPL LATAM Opportunity Map</span></div>
+              <div class="artifact-text">
+                <span class="es">Priorizado por país y segmento de usuario</span>
+                <span class="en">Prioritized by country and user segment</span>
+              </div>
+            </div>
+          </div>
+          <div class="artifact-box">
+            <div class="artifact-icon">💡</div>
+            <div>
+              <div class="artifact-title"><span class="es">Recomendaciones de diseño</span><span class="en">Design Recommendations</span></div>
+              <div class="artifact-text">
+                <span class="es">Para la experiencia de onboarding y checkout BNPL</span>
+                <span class="en">For the BNPL onboarding and checkout experience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 05: Resultados / Results -->
+      <section class="process-section fade-in">
+        <div class="process-inner">
+          <div class="section-num">05</div>
+          <div class="section-divider"></div>
+          <h2 class="section-heading"><span class="es">Resultados</span><span class="en">Results</span></h2>
+          <div class="result-banner">
+            <div class="result-title"><span class="es">Impacto del research</span><span class="en">Research Impact</span></div>
+            <p class="result-text es">El research fue usado por IN Fintech para definir la estrategia de entrada a mercados LATAM y como base para el diseño del producto BNPL. Las recomendaciones sobre transparencia y confianza fueron incorporadas en el MVP.</p>
+            <p class="result-text en">The research was used by IN Fintech to define the LATAM market entry strategy and as the basis for BNPL product design. Recommendations on transparency and trust were incorporated into the MVP.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="sidebar fade-in">
+        <div class="sidebar-title"><span class="es">Proyecto</span><span class="en">Project</span></div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-label"><span class="es">Rol</span><span class="en">Role</span></div>
+          <div class="sidebar-value">UX Researcher</div>
+        </div>
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-label"><span class="es">Empresa</span><span class="en">Company</span></div>
+          <div class="sidebar-value">Nural</div>
+        </div>
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-label"><span class="es">Año</span><span class="en">Year</span></div>
+          <div class="sidebar-value">2022</div>
+        </div>
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-label">Tools</div>
+          <div class="sidebar-value">Typeform · Miro · Figma</div>
+        </div>
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-label"><span class="es">Industria</span><span class="en">Industry</span></div>
+          <div class="sidebar-value">💳 Fintech · BNPL</div>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- /content-wrapper -->
+
+  <!-- NEXT PROJECT -->
+  <div class="next-project fade-in">
+    <a href="farmauna.html">
+      <span class="es">Siguiente proyecto: FarmaUna →</span>
+      <span class="en">Next project: FarmaUna →</span>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2024 Andrea López · UX Designer &amp; Researcher
+  </footer>
+
+  <script>
+    document.getElementById('lang-toggle').addEventListener('click', function() {
+      document.body.classList.toggle('lang-en');
+      this.textContent = document.body.classList.contains('lang-en') ? 'ES' : 'EN';
+    });
+
+    const obs = new IntersectionObserver(e => e.forEach(x => {
+      if (x.isIntersecting) x.target.classList.add('visible');
+    }), { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

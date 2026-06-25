@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BCI Agencias – Rediseño de la experiencia en sucursales | Andrea López</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #5B4CFF;
+      --dark: #111;
+      --text: #333;
+      --muted: #777;
+      --border: #e5e5e5;
+      --accent: #0F5CA8;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; color: var(--text); background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+    body .en { display: none; }
+    body.lang-en .es { display: none; }
+    body.lang-en .en { display: block; }
+    span.en, a.en { display: none; }
+    body.lang-en span.es, body.lang-en a.es { display: none; }
+    body.lang-en span.en, body.lang-en a.en { display: inline; }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* Process sections */
+    .process-section { border-top: 1px solid var(--border); padding: 64px 24px; }
+    .process-inner { max-width: 900px; margin: 0 auto; }
+    .section-num { font-family: 'Poppins', sans-serif; font-size: 96px; font-weight: 700; color: var(--accent); opacity: 0.08; line-height: 1; margin-bottom: -32px; }
+    .section-divider { height: 4px; background: var(--purple); border-radius: 2px; max-width: 48px; margin-bottom: 20px; }
+    .section-heading { font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+    .section-text { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+
+    /* Content blocks */
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    .insight-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .insight-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 20px; }
+    .insight-card-icon { font-size: 22px; margin-bottom: 10px; }
+    .insight-card-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #111; margin-bottom: 8px; }
+    .insight-card-text { font-size: 13px; color: #555; line-height: 1.65; }
+    .quote-box { background: #eef4fb; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 24px 28px; margin: 24px 0; }
+    .quote-text { font-size: 16px; font-style: italic; color: #333; line-height: 1.7; margin-bottom: 10px; }
+    .quote-attr { font-size: 13px; color: #777; font-weight: 600; }
+    .stats-row { display: flex; gap: 0; margin: 24px 0; background: #f8f8f8; border-radius: 12px; overflow: hidden; }
+    .stat-item { flex: 1; text-align: center; padding: 28px 16px; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Poppins', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 13px; color: #555; margin-top: 6px; line-height: 1.4; }
+    .result-banner { background: var(--accent); color: #fff; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .result-title { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .result-text { font-size: 14px; opacity: 0.9; line-height: 1.8; }
+    .findings-list { list-style: none; margin: 20px 0; padding: 0; }
+    .findings-list li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0f0f0; }
+    .findings-list li:last-child { border-bottom: none; }
+    .finding-num { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent); opacity: 0.4; flex-shrink: 0; width: 32px; }
+    .finding-text { font-size: 14px; color: #444; line-height: 1.65; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    .team-card { background: #f8f8f8; border-radius: 12px; padding: 20px; border-top: 3px solid var(--accent); }
+    .team-card-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: var(--dark); margin-bottom: 4px; }
+    .team-card-role { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .team-card-highlight { border-top-color: var(--purple); }
+    .obj-list { list-style: none; padding: 0; margin: 24px 0; }
+    .obj-list li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid #f0f0f0; }
+    .obj-list li:last-child { border-bottom: none; }
+    .obj-arrow { color: var(--purple); font-weight: 700; font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .obj-text { font-size: 14px; color: #444; line-height: 1.65; }
+
+    @media (max-width: 900px) {
+      .layout-grid { grid-template-columns: 1fr !important; }
+      .sidebar-sticky { position: static !important; }
+    }
+    @media (max-width: 640px) {
+      .insight-grid, .insight-grid-2, .team-grid { grid-template-columns: 1fr; }
+      .stats-row { flex-direction: column; }
+      .section-num { font-size: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="index.html" style="font-family:'Poppins', sans-serif;font-weight:700;font-size:18px;color:var(--dark);">andrea lópez</a>
+  <div style="display:flex;align-items:center;gap:24px;">
+    <a href="index.html" style="font-size:14px;font-weight:600;">←
+      <span class="es">portafolio</span>
+      <span class="en">portfolio</span>
+    </a>
+    <button id="lang-toggle" style="border:1.5px solid currentColor;padding:4px 12px;border-radius:4px;cursor:pointer;background:transparent;font-family:inherit;font-weight:600;font-size:13px;">EN</button>
+    <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" style="background:var(--purple);color:#fff;padding:8px 18px;border-radius:6px;font-weight:600;font-size:13px;">CV</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:var(--accent);color:#fff;padding:120px 24px 80px;position:relative;overflow:hidden;">
+  <span style="position:absolute;right:-20px;bottom:-40px;font-size:280px;font-weight:700;opacity:0.06;font-family:'Poppins', sans-serif;line-height:1;pointer-events:none;user-select:none;">B</span>
+  <div style="max-width:900px;margin:0 auto;position:relative;z-index:1;">
+    <p style="font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:0.75;margin-bottom:16px;">
+      <span class="es">Service Designer · afe Students</span>
+      <span class="en">Service Designer · afe Students</span>
+    </p>
+    <h1 style="font-size:clamp(32px,5.5vw,60px);font-weight:700;line-height:1.1;margin-bottom:12px;">
+      <span class="es">BCI Agencias</span>
+      <span class="en">BCI Agencias</span>
+    </h1>
+    <p style="font-size:20px;font-weight:600;opacity:0.85;margin-bottom:8px;">
+      <span class="es">Rediseño de la experiencia en sucursales</span>
+      <span class="en">Redesigning the branch experience</span>
+    </p>
+    <p style="font-size:17px;opacity:0.75;max-width:640px;line-height:1.6;margin-bottom:40px;">
+      <span class="es">Cómo rediseñamos el modelo de agencias del Banco BCI de Chile para alinearlo con el público actual, a través de un proceso completo de service design: del research al MVP.</span>
+      <span class="en">How we redesigned BCI Chile's branch model to align with today's users — a full service design process from research to MVP.</span>
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:32px;">
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.65;margin-bottom:4px;"><span class="es">Rol</span><span class="en">Role</span></p>
+        <p style="font-weight:700;font-size:15px;">Service Designer</p>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.65;margin-bottom:4px;"><span class="es">Empresa</span><span class="en">Company</span></p>
+        <p style="font-weight:700;font-size:15px;">BCI Chile · afe Students</p>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.65;margin-bottom:4px;"><span class="es">Año</span><span class="en">Year</span></p>
+        <p style="font-weight:700;font-size:15px;">2021</p>
+      </div>
+      <div>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:0.65;margin-bottom:4px;"><span class="es">Tipo</span><span class="en">Type</span></p>
+        <p style="font-weight:700;font-size:15px;">Service Design</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="layout-grid" style="max-width:1100px;margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start;">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar-sticky" style="background:#f8f8f8;padding:28px;border-radius:12px;position:sticky;top:80px;">
+    <div style="border-left:3px solid var(--purple);padding-left:14px;margin-bottom:22px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Cliente</span><span class="en">Client</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">BCI Chile</p>
+    </div>
+    <div style="border-left:3px solid var(--purple);padding-left:14px;margin-bottom:22px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Rol</span><span class="en">Role</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">Service Designer</p>
+    </div>
+    <div style="border-left:3px solid var(--purple);padding-left:14px;margin-bottom:22px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Empresa</span><span class="en">Company</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">afe Students</p>
+    </div>
+    <div style="border-left:3px solid var(--purple);padding-left:14px;margin-bottom:22px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Año</span><span class="en">Year</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">2021</p>
+    </div>
+    <div style="border-left:3px solid var(--purple);padding-left:14px;">
+      <div style="font-family:'Poppins', sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;"><span class="es">Disciplinas</span><span class="en">Disciplines</span></div>
+      <p style="font-size:14px;color:var(--dark);font-weight:600;">
+        <span class="es">Research · Definición · Ideación · Prototipado</span>
+        <span class="en">Research · Definition · Ideation · Prototyping</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div>
+
+    <!-- SECTION 00 — El reto -->
+    <div class="process-section fade-in" style="border-top:none;padding-top:0;padding-left:0;padding-right:0;">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">00</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">El reto</span>
+          <span class="en">The challenge</span>
+        </h3>
+
+        <!-- HMW Box -->
+        <div style="background:var(--accent);color:#fff;border-radius:12px;padding:24px 28px;margin:0 0 28px 0;">
+          <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;opacity:0.75;margin-bottom:10px;">How Might We</p>
+          <p class="es" style="font-size:17px;font-style:italic;line-height:1.6;margin:0;">¿Cómo rediseñamos las agencias BCI para que sean más acordes al público actual?</p>
+          <p class="en" style="font-size:17px;font-style:italic;line-height:1.6;margin:0;">How might we redesign BCI branches to better match today's users?</p>
+        </div>
+
+        <p class="section-text es">El Banco BCI de Chile necesitaba repensar el rol de sus sucursales. Con la digitalización acelerando el cambio en el comportamiento financiero, las agencias físicas enfrentaban una paradoja: eran el canal más costoso y, al mismo tiempo, el punto de contacto donde los clientes llegaban con sus necesidades más complejas. El proyecto buscaba rediseñar la experiencia de agencia desde cero, entendiendo primero a quién atienden hoy y qué esperan del espacio.</p>
+        <p class="section-text en">BCI Chile needed to rethink the role of its branches. With digitalization accelerating shifts in financial behavior, physical branches faced a paradox: they were the most expensive channel and, at the same time, the touchpoint where clients arrived with their most complex needs. The project aimed to redesign the branch experience from scratch — first understanding who they serve today and what they expect from the space.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 01 — Research -->
+    <div class="process-section fade-in">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">01</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">Research</span>
+          <span class="en">Research</span>
+        </h3>
+        <p class="section-text es">El proceso comenzó con una fase de investigación profunda que combinó benchmarking de sucursales competidoras, análisis del mapa de servicio existente y entrevistas para entender las motivaciones reales detrás de las visitas presenciales.</p>
+        <p class="section-text en">The process began with a deep research phase combining competitor branch benchmarking, analysis of the existing service map, and interviews to understand the real motivations behind in-person visits.</p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <div class="insight-card-icon">🔍</div>
+            <div class="insight-card-title es">Benchmarking de sucursales</div>
+            <div class="insight-card-title en">Branch benchmarking</div>
+            <p class="insight-card-text es">Análisis comparativo de agencias de la competencia en Chile, identificando diferencias en distribución del espacio, señalética, tiempos de atención y oferta de autogestión.</p>
+            <p class="insight-card-text en">Comparative analysis of competitor branches in Chile, identifying differences in space layout, signage, service times, and self-service offerings.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">🗺️</div>
+            <div class="insight-card-title es">Mapa de servicio actual</div>
+            <div class="insight-card-title en">Current service map</div>
+            <p class="insight-card-text es">Levantamiento del flujo de atención existente en las sucursales BCI, identificando cuellos de botella, momentos de fricción y oportunidades de mejora.</p>
+            <p class="insight-card-text en">Mapping of the existing service flow in BCI branches, identifying bottlenecks, friction points, and improvement opportunities.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">💬</div>
+            <div class="insight-card-title es">Motivación de visita</div>
+            <div class="insight-card-title en">Visit motivation</div>
+            <p class="insight-card-text es">¿Por qué sigue yendo la gente a la sucursal si tiene alternativas digitales? La investigación reveló que las visitas se concentran en trámites que requieren asesoría, seguridad o validación presencial.</p>
+            <p class="insight-card-text en">Why do people still visit branches when they have digital alternatives? Research revealed that visits concentrate on procedures requiring in-person advice, security, or validation.</p>
+          </div>
+        </div>
+
+        <ul class="findings-list">
+          <li>
+            <span class="finding-num">01</span>
+            <span class="finding-text">
+              <span class="es">Largas esperas sin orientación clara desde el ingreso generaban frustración inmediata en el cliente.</span>
+              <span class="en">Long waits without clear guidance from entry created immediate customer frustration.</span>
+            </span>
+          </li>
+          <li>
+            <span class="finding-num">02</span>
+            <span class="finding-text">
+              <span class="es">El personal estaba desbordado en horario peak, sin herramientas para filtrar y redirigir el flujo de clientes.</span>
+              <span class="en">Staff was overwhelmed during peak hours, lacking tools to filter and redirect customer flow.</span>
+            </span>
+          </li>
+          <li>
+            <span class="finding-num">03</span>
+            <span class="finding-text">
+              <span class="es">No había zonas diferenciadas según el tipo de trámite: todo pasaba por la misma fila, independientemente de su complejidad.</span>
+              <span class="en">There were no differentiated zones by procedure type — everything went through the same queue regardless of complexity.</span>
+            </span>
+          </li>
+          <li>
+            <span class="finding-num">04</span>
+            <span class="finding-text">
+              <span class="es">Los clientes digitalmente activos llegaban a la sucursal únicamente para resolver lo que los canales digitales no podían: asesoría compleja, productos nuevos, reclamos.</span>
+              <span class="en">Digitally active clients only visited branches to resolve what digital channels couldn't: complex advice, new products, complaints.</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 02 — Definición -->
+    <div class="process-section fade-in">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">02</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">Definición</span>
+          <span class="en">Definition</span>
+        </h3>
+        <p class="section-text es">Con los hallazgos del research, el equipo pasó a definir el volumen real de visitas por tipo de necesidad y construir una visión compartida de a quién sirve la agencia hoy.</p>
+        <p class="section-text en">With research findings in hand, the team moved to define the actual volume of visits by need type and build a shared vision of whom the branch serves today.</p>
+
+        <div class="insight-grid-2">
+          <div class="insight-card">
+            <div class="insight-card-icon">👥</div>
+            <div class="insight-card-title es">Segmentación de visitas</div>
+            <div class="insight-card-title en">Visit segmentation</div>
+            <p class="insight-card-text es">Se identificaron y cuantificaron los principales tipos de trámite realizados en sucursal, permitiendo priorizar qué aspectos del servicio rediseñar primero.</p>
+            <p class="insight-card-text en">The main types of procedures performed in branches were identified and quantified, enabling prioritization of which service aspects to redesign first.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">🔺</div>
+            <div class="insight-card-title es">Pirámide de necesidades</div>
+            <div class="insight-card-title en">Needs pyramid</div>
+            <p class="insight-card-text es">Las necesidades del cliente en la sucursal se jerarquizaron en tres niveles: operativas (transaccionales, alta frecuencia), de consulta (información y orientación) y complejas (productos nuevos, reclamos, asesoría especializada).</p>
+            <p class="insight-card-text en">Customer needs in the branch were organized into three levels: operational (transactional, high frequency), consultative (information and guidance), and complex (new products, complaints, specialized advice).</p>
+          </div>
+        </div>
+
+        <p class="section-text es">También se construyeron personas representativas de los distintos perfiles de visitantes, diferenciando entre clientes frecuentes que acuden por trámites rápidos y clientes que requieren atención personalizada. Esta distinción fue clave para diseñar una propuesta de servicio que atendiera múltiples perfiles sin colapsar el flujo.</p>
+        <p class="section-text en">Representative personas were also built for the different visitor profiles, distinguishing between frequent clients coming for quick transactions and clients requiring personalized attention. This distinction was key to designing a service proposal that could serve multiple profiles without collapsing the flow.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 03 — Ideación -->
+    <div class="process-section fade-in">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">03</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">Ideación</span>
+          <span class="en">Ideation</span>
+        </h3>
+        <p class="section-text es">El equipo exploró múltiples conceptos para reimaginar el espacio físico de la agencia. A través de moodboards, se evaluaron distintas atmósferas, configuraciones de atención y combinaciones de autogestión y atención personal.</p>
+        <p class="section-text en">The team explored multiple concepts to reimagine the branch's physical space. Through moodboards, different atmospheres, service configurations, and combinations of self-service and personal attention were evaluated.</p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <div class="insight-card-icon">⚡</div>
+            <div class="insight-card-title es">Agencia Express</div>
+            <div class="insight-card-title en">Express Branch</div>
+            <p class="insight-card-text es">Espacio optimizado para trámites rápidos y autogestión. Zona de kioscos digitales, señalética clara desde el ingreso, tiempo máximo de espera visible. Ideal para clientes frecuentes con necesidades transaccionales.</p>
+            <p class="insight-card-text en">Space optimized for quick procedures and self-service. Digital kiosk zone, clear signage from entry, visible maximum wait time. Ideal for frequent clients with transactional needs.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">🤝</div>
+            <div class="insight-card-title es">Agencia Asesoría</div>
+            <div class="insight-card-title en">Advisory Branch</div>
+            <p class="insight-card-text es">Rediseño del modelo de atención personalizada para cuentas complejas. Espacios semiprivados, citas previas, atención sin fila. El foco está en la calidad del vínculo, no en la velocidad.</p>
+            <p class="insight-card-text en">Redesign of the personalized service model for complex accounts. Semi-private spaces, prior appointments, queue-free service. The focus is on relationship quality, not speed.</p>
+          </div>
+          <div class="insight-card">
+            <div class="insight-card-icon">🔄</div>
+            <div class="insight-card-title es">Agencia Híbrida</div>
+            <div class="insight-card-title en">Hybrid Branch</div>
+            <p class="insight-card-text es">Combinación de autogestión para trámites simples y atención personalizada para necesidades complejas. Zonas claramente diferenciadas, personal de orientación en la entrada, flujo dirigido desde el primer contacto.</p>
+            <p class="insight-card-text en">Combination of self-service for simple procedures and personalized service for complex needs. Clearly differentiated zones, orientation staff at entry, directed flow from first contact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 04 — Prototipado -->
+    <div class="process-section fade-in">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">04</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">Prototipado</span>
+          <span class="en">Prototyping</span>
+        </h3>
+        <p class="section-text es">La propuesta de valor para la nueva agencia se tradujo en decisiones concretas de diseño del espacio: distribución, señalética, zonas de autogestión y áreas de atención especializada. Se utilizó el Canvas Blue Ocean para estructurar qué eliminar, reducir, aumentar y crear.</p>
+        <p class="section-text en">The value proposition for the new branch was translated into concrete space design decisions: layout, signage, self-service zones, and specialized service areas. The Blue Ocean Canvas was used to structure what to eliminate, reduce, increase, and create.</p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num es" style="font-size:18px;line-height:1.4;">Eliminar</div>
+            <div class="stat-num en" style="font-size:18px;line-height:1.4;">Eliminate</div>
+            <div class="stat-label es">Filas únicas sin diferenciación de trámites</div>
+            <div class="stat-label en">Single queues without procedure differentiation</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num es" style="font-size:18px;line-height:1.4;">Reducir</div>
+            <div class="stat-num en" style="font-size:18px;line-height:1.4;">Reduce</div>
+            <div class="stat-label es">Tiempos de espera mediante filtrado en el ingreso</div>
+            <div class="stat-label en">Wait times through filtering at entry</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num es" style="font-size:18px;line-height:1.4;">Aumentar</div>
+            <div class="stat-num en" style="font-size:18px;line-height:1.4;">Increase</div>
+            <div class="stat-label es">Autogestión para trámites transaccionales frecuentes</div>
+            <div class="stat-label en">Self-service for frequent transactional procedures</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num es" style="font-size:18px;line-height:1.4;">Crear</div>
+            <div class="stat-num en" style="font-size:18px;line-height:1.4;">Create</div>
+            <div class="stat-label es">Zonas de asesoría semiprivadas para necesidades complejas</div>
+            <div class="stat-label en">Semi-private advisory zones for complex needs</div>
+          </div>
+        </div>
+
+        <ul class="obj-list">
+          <li>
+            <span class="obj-arrow">→</span>
+            <span class="obj-text">
+              <span class="es">Diferenciar el flujo según tipo de trámite desde el primer contacto con la agencia.</span>
+              <span class="en">Differentiate flow by procedure type from the first point of contact with the branch.</span>
+            </span>
+          </li>
+          <li>
+            <span class="obj-arrow">→</span>
+            <span class="obj-text">
+              <span class="es">Crear zonas de autogestión que liberen al personal para atención de mayor valor.</span>
+              <span class="en">Create self-service zones that free up staff for higher-value attention.</span>
+            </span>
+          </li>
+          <li>
+            <span class="obj-arrow">→</span>
+            <span class="obj-text">
+              <span class="es">Diseñar espacios de asesoría que transmitan confianza y privacidad para los trámites complejos.</span>
+              <span class="en">Design advisory spaces that convey trust and privacy for complex procedures.</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 05 — MVP y resultados -->
+    <div class="process-section fade-in">
+      <div class="process-inner" style="max-width:100%;">
+        <div class="section-num">05</div>
+        <div class="section-divider"></div>
+        <h3 class="section-heading">
+          <span class="es">MVP y resultados</span>
+          <span class="en">MVP and results</span>
+        </h3>
+        <p class="section-text es">La propuesta fue implementada en agencias piloto. El concepto validado en design fue llevado al espacio físico real, donde se testeó con clientes de las nuevas sucursales.</p>
+        <p class="section-text en">The proposal was implemented in pilot branches. The design-validated concept was brought into real physical space, where it was tested with actual branch clients.</p>
+
+        <div class="quote-box">
+          <p class="quote-text es">¿Qué dicen los clientes de la nueva sucursal? — La validación con usuarios reales en el espacio rediseñado arrojó feedback positivo sobre la claridad del flujo, la diferenciación de zonas y la reducción percibida de los tiempos de espera.</p>
+          <p class="quote-text en">What do clients say about the new branch? — Validation with real users in the redesigned space yielded positive feedback on flow clarity, zone differentiation, and perceived reduction of wait times.</p>
+          <p class="quote-attr">
+            <span class="es">Validación con usuarios · Agencias piloto BCI Chile · 2021</span>
+            <span class="en">User validation · BCI Chile pilot branches · 2021</span>
+          </p>
+        </div>
+
+        <div class="result-banner">
+          <div class="result-title es">Concepto validado en agencias piloto</div>
+          <div class="result-title en">Concept validated in pilot branches</div>
+          <p class="result-text es">El rediseño del modelo de agencias BCI fue implementado en sucursales piloto, pasando del concepto al espacio físico real. La validación con clientes confirmó mejoras en claridad del flujo, experiencia de autogestión y percepción del tiempo de espera.</p>
+          <p class="result-text en">The BCI branch model redesign was implemented in pilot locations, moving from concept to real physical space. User validation confirmed improvements in flow clarity, self-service experience, and perceived wait time.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main content -->
+</div><!-- end layout grid -->
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--border);padding:48px 24px;text-align:center;">
+  <p style="font-family:'Poppins', sans-serif;font-weight:700;font-size:18px;color:var(--dark);margin-bottom:8px;">andrea lópez</p>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Service Designer</p>
+  <div style="display:flex;justify-content:center;gap:24px;">
+    <a href="index.html" style="font-size:14px;font-weight:600;color:var(--text);">
+      <span class="es">← Volver al portafolio</span>
+      <span class="en">← Back to portfolio</span>
+    </a>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:24px;">
+    <span class="es">Proyecto: BCI Agencias — Rediseño de sucursales · afe Students 2021</span>
+    <span class="en">Project: BCI Agencias — Branch redesign · afe Students 2021</span>
+  </p>
+</footer>
+
+<script>
+  // Lang toggle
+  const toggle = document.getElementById('lang-toggle');
+  toggle.addEventListener('click', () => {
+    const isEn = document.body.classList.toggle('lang-en');
+    toggle.textContent = isEn ? 'ES' : 'EN';
+    document.documentElement.lang = isEn ? 'en' : 'es';
+  });
+
+  // Fade-in on scroll
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

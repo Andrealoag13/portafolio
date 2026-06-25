@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agencias 2.0 — Banco Pichincha · Andrea López</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Poppins:wght@400;600;700&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --green:#07a34f; --dark:#111; --text:#333; --muted:#777; --border:#e5e5e5; --accent:#e65100; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Karla',sans-serif; color:var(--text); background:#fff; padding-top:64px; }
+    span.en { display:none; }
+    p.en, div.en { display:none; }
+    body.lang-en span.es { display:none; }
+    body.lang-en span.en { display:inline; }
+    body.lang-en p.es { display:none; }
+    body.lang-en p.en { display:block; }
+    body.lang-en div.es { display:none; }
+    body.lang-en div.en { display:block; }
+    .fade-in { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease,transform 0.6s ease; }
+    .fade-in.visible { opacity:1; transform:none; }
+    a { color:inherit; }
+    /* Hero */
+    .hero { background:var(--accent); color:#fff; padding:80px 24px 72px; text-align:center; }
+    .hero-eyebrow { font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; letter-spacing:2px; text-transform:uppercase; opacity:0.75; margin-bottom:20px; }
+    .hero-title { font-family:'Epilogue',sans-serif; font-size:clamp(40px,8vw,72px); font-weight:700; line-height:1.1; margin-bottom:20px; }
+    .hero-subtitle { font-family:'Poppins',sans-serif; font-size:18px; font-weight:400; opacity:0.85; margin-bottom:32px; }
+    .hero-tags { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+    .hero-tag { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); border-radius:100px; padding:6px 16px; font-size:13px; font-family:'Poppins',sans-serif; font-weight:600; }
+    /* Intro */
+    .intro-section { max-width:960px; margin:0 auto; padding:64px 24px; display:grid; grid-template-columns:1fr 300px; gap:48px; align-items:start; }
+    .intro-context p { font-size:16px; line-height:1.8; color:var(--text); }
+    .sidebar-card { background:#f8f8f8; border-radius:16px; padding:28px; border:1.5px solid var(--border); }
+    .sidebar-item { padding:12px 0; border-bottom:1px solid var(--border); }
+    .sidebar-item:last-child { border-bottom:none; }
+    .sidebar-label { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; font-family:'Poppins',sans-serif; }
+    .sidebar-value { font-size:14px; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; }
+    /* Process */
+    .process-section { border-top:1px solid var(--border); padding:64px 24px; }
+    .process-inner { max-width:900px; margin:0 auto; }
+    .section-num { font-family:'Epilogue',sans-serif; font-size:96px; font-weight:700; color:var(--accent); opacity:0.08; line-height:1; margin-bottom:-32px; }
+    .section-divider { height:4px; background:var(--green); border-radius:2px; max-width:48px; margin-bottom:20px; }
+    .section-heading { font-family:'Epilogue',sans-serif; font-size:28px; font-weight:700; color:var(--dark); margin-bottom:16px; }
+    .section-text { font-size:15px; color:var(--muted); line-height:1.8; margin-bottom:28px; }
+    .insight-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:24px 0; }
+    .insight-card { background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:20px; }
+    .insight-card-icon { font-size:22px; margin-bottom:10px; }
+    .insight-card-title { font-family:'Epilogue',sans-serif; font-weight:700; font-size:15px; color:#111; margin-bottom:8px; }
+    .insight-card-text { font-size:13px; color:#555; line-height:1.65; }
+    .stats-row { display:flex; margin:24px 0; background:#f8f8f8; border-radius:12px; overflow:hidden; }
+    .stat-item { flex:1; text-align:center; padding:28px 16px; border-right:1px solid var(--border); }
+    .stat-item:last-child { border-right:none; }
+    .stat-num { font-family:'Epilogue',sans-serif; font-size:36px; font-weight:700; color:var(--accent); }
+    .stat-label { font-size:13px; color:#555; margin-top:6px; line-height:1.4; }
+    .hmw-box { background:var(--accent); color:#fff; border-radius:12px; padding:28px 32px; margin:24px 0; }
+    .hmw-label { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:0.8; margin-bottom:12px; font-family:'Poppins',sans-serif; }
+    .hmw-text { font-family:'Epilogue',sans-serif; font-size:20px; font-weight:700; line-height:1.4; }
+    .artifact-box { background:#f8f8f8; border-radius:12px; padding:20px 24px; margin:12px 0; display:flex; align-items:flex-start; gap:16px; }
+    .artifact-icon { font-size:24px; flex-shrink:0; margin-top:2px; }
+    .artifact-title { font-family:'Epilogue',sans-serif; font-weight:700; font-size:15px; color:#111; margin-bottom:6px; }
+    .artifact-text { font-size:13px; color:#555; line-height:1.6; }
+    .result-banner { background:var(--accent); color:#fff; border-radius:12px; padding:28px 32px; margin:24px 0; }
+    .result-title { font-family:'Epilogue',sans-serif; font-size:18px; font-weight:700; margin-bottom:12px; }
+    .result-text { font-size:14px; opacity:0.9; line-height:1.8; }
+    /* Next */
+    .next-project { border-top:1px solid var(--border); padding:64px 24px; text-align:center; }
+    .next-label { font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:16px; font-family:'Poppins',sans-serif; }
+    .next-link { font-family:'Epilogue',sans-serif; font-size:28px; font-weight:700; color:var(--dark); text-decoration:none; border-bottom:3px solid var(--accent); padding-bottom:4px; transition:color 0.2s; }
+    .next-link:hover { color:var(--accent); }
+    footer { border-top:1px solid var(--border); padding:32px 24px; text-align:center; font-size:13px; color:var(--muted); font-family:'Poppins',sans-serif; }
+    @media(max-width:768px){
+      .intro-section { grid-template-columns:1fr; gap:32px; }
+      .insight-grid { grid-template-columns:1fr; }
+      .stats-row { flex-direction:column; }
+      .stat-item { border-right:none; border-bottom:1px solid var(--border); }
+      .stat-item:last-child { border-bottom:none; }
+      .section-num { font-size:64px; }
+      .hmw-text { font-size:17px; }
+    }
+  </style>
+</head>
+<body>
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="index.html" style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:18px;color:var(--dark);text-decoration:none;">Andrea López</a>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <a href="index.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;color:var(--dark);"><span class="es">← Inicio</span><span class="en">← Home</span></a>
+      <a href="about.html" style="font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;color:var(--dark);"><span class="es">Sobre mí</span><span class="en">About</span></a>
+      <button id="lang-toggle" style="border:1.5px solid var(--border);padding:5px 13px;border-radius:6px;cursor:pointer;background:transparent;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:#777;">EN</button>
+      <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" style="background:var(--green);color:#fff;padding:9px 18px;border-radius:8px;font-weight:600;font-size:13px;font-family:'Poppins',sans-serif;text-decoration:none;">CV</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Banco Pichincha · Ecuador · 2023</div>
+    <h1 class="hero-title">Agencias 2.0</h1>
+    <p class="hero-subtitle">Banco Pichincha · Ecuador</p>
+    <div class="hero-tags">
+      <span class="hero-tag">UX Lead</span>
+      <span class="hero-tag">Service Design</span>
+      <span class="hero-tag">2023</span>
+      <span class="hero-tag">Phygital</span>
+    </div>
+  </section>
+
+  <div class="intro-section fade-in">
+    <div class="intro-context">
+      <p class="es">Banco Pichincha es el banco más grande de Ecuador. En 2023, con la aceleración digital post-pandemia, sus agencias físicas enfrentaban una caída en visitas pero un aumento en complejidad de los trámites presenciales. El reto era rediseñar la experiencia phygital — la integración entre canales digitales y presenciales.</p>
+      <p class="en">Banco Pichincha is the largest bank in Ecuador. In 2023, with post-pandemic digital acceleration, their physical branches faced declining visits but increasing complexity of in-person procedures. The challenge was redesigning the phygital experience — the integration between digital and in-person channels.</p>
+    </div>
+    <div class="sidebar-card">
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Rol</span><span class="en">Role</span></div>
+        <div class="sidebar-value">UX Lead / Service Designer</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Empresa</span><span class="en">Company</span></div>
+        <div class="sidebar-value">Banco Pichincha</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Año</span><span class="en">Year</span></div>
+        <div class="sidebar-value">2023</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label">Tools</div>
+        <div class="sidebar-value">Figma · Miro · Blueprint</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-label"><span class="es">Industria</span><span class="en">Industry</span></div>
+        <div class="sidebar-value">🏦 Banca · Ecuador</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">00</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">El reto</span><span class="en">The challenge</span></h2>
+      <p class="section-text es">Las agencias de Banco Pichincha recibían menos visitas pero mayor complejidad — los clientes llegaban a resolver problemas que no podían resolver por app. El modelo de atención no había evolucionado con la digitalización: largas filas, tiempos de espera de 45+ minutos, y empleados sin herramientas para atender casos complejos.</p>
+      <p class="section-text en">Pichincha branches received fewer visits but greater complexity — customers came to resolve issues they couldn't handle via app. The service model hadn't evolved with digitalization: long lines, 45+ minute wait times, and employees without tools to handle complex cases.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">45+</div>
+          <div class="stat-label"><span class="es">min espera promedio</span><span class="en">min avg wait time</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label"><span class="es">perfiles de cliente</span><span class="en">customer profiles</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12</div>
+          <div class="stat-label"><span class="es">agencias investigadas</span><span class="en">branches researched</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">01</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading">Research</h2>
+      <p class="section-text es">Realizamos una investigación mixta que incluyó observación en agencias, entrevistas con clientes y empleados bancarios, y análisis de datos de visitas y tiempos de espera.</p>
+      <p class="section-text en">We conducted mixed research including branch observation, interviews with banking clients and employees, and analysis of visit data and wait times.</p>
+      <div class="insight-grid">
+        <div class="insight-card">
+          <div class="insight-card-icon">📱</div>
+          <div class="insight-card-title"><span class="es">Cliente Digital Frustrado</span><span class="en">Frustrated Digital Customer</span></div>
+          <p class="insight-card-text es">Usa la app regularmente pero visita la agencia cuando algo falla o requiere resolución presencial.</p>
+          <p class="insight-card-text en">Uses the app regularly but visits the branch when something fails or requires in-person resolution.</p>
+        </div>
+        <div class="insight-card">
+          <div class="insight-card-icon">👴</div>
+          <div class="insight-card-title"><span class="es">Cliente Tradicional Mayor</span><span class="en">Senior Traditional Customer</span></div>
+          <p class="insight-card-text es">Prefiere la atención presencial, necesita guía humana y paciencia para completar sus trámites.</p>
+          <p class="insight-card-text en">Prefers in-person service, needs human guidance and patience to complete procedures.</p>
+        </div>
+        <div class="insight-card">
+          <div class="insight-card-icon">👨‍💼</div>
+          <div class="insight-card-title"><span class="es">Empleado Saturado</span><span class="en">Overwhelmed Employee</span></div>
+          <p class="insight-card-text es">Resuelve casos complejos sin herramientas digitales adecuadas, acumulando colas y frustración.</p>
+          <p class="insight-card-text en">Resolves complex cases without adequate digital tools, building up queues and frustration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">02</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Definición del problema</span><span class="en">Problem definition</span></h2>
+      <div class="hmw-box">
+        <div class="hmw-label">How Might We</div>
+        <div class="hmw-text es">¿Cómo podríamos rediseñar las agencias de Pichincha para que sean el complemento ideal del canal digital — resolviendo lo que la app no puede, sin hacer esperar a nadie?</div>
+        <div class="hmw-text en">How might we redesign Pichincha's branches to be the ideal complement to the digital channel — solving what the app can't, without making anyone wait?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">03</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Concepto Agencias 2.0</span><span class="en">Branches 2.0 Concept</span></h2>
+      <p class="section-text es">Diseñamos el concepto "Agencias 2.0": una reconfiguración del espacio y los flujos de atención para separar casos simples de casos complejos, digitalizar el pre-check-in y equipar a los empleados con herramientas de resolución.</p>
+      <p class="section-text en">We designed the "Branches 2.0" concept: a reconfiguration of space and service flows to separate simple from complex cases, digitalize pre-check-in, and equip employees with resolution tools.</p>
+      <div class="artifact-box">
+        <div class="artifact-icon">🗺️</div>
+        <div>
+          <div class="artifact-title"><span class="es">Service Blueprint de Agencias 2.0</span><span class="en">Branches 2.0 Service Blueprint</span></div>
+          <p class="artifact-text es">Mapa de 4 canales: pre-visita digital, llegada, atención y post-visita.</p>
+          <p class="artifact-text en">Map of 4 channels: digital pre-visit, arrival, service, and post-visit.</p>
+        </div>
+      </div>
+      <div class="artifact-box">
+        <div class="artifact-icon">🏛️</div>
+        <div>
+          <div class="artifact-title"><span class="es">Propuesta de rediseño del espacio físico</span><span class="en">Physical space redesign proposal</span></div>
+          <p class="artifact-text es">Zonas diferenciadas por tipo de trámite: autoservicio, atención express y asesoría compleja.</p>
+          <p class="artifact-text en">Zones differentiated by procedure type: self-service, express service, and complex advisory.</p>
+        </div>
+      </div>
+      <div class="artifact-box">
+        <div class="artifact-icon">📲</div>
+        <div>
+          <div class="artifact-title"><span class="es">App interna para empleados</span><span class="en">Internal employee app</span></div>
+          <p class="artifact-text es">Herramienta de consulta y resolución de casos complejos, con acceso a historial del cliente.</p>
+          <p class="artifact-text en">Tool for querying and resolving complex cases, with access to customer history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">04</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Prototipo y validación</span><span class="en">Prototype &amp; validation</span></h2>
+      <p class="section-text es">Construimos prototipos del flujo de pre-check-in digital y de la app interna para empleados, validados con 18 usuarios (clientes y empleados) en 2 agencias piloto.</p>
+      <p class="section-text en">We built prototypes of the digital pre-check-in flow and the internal employee app, validated with 18 users (customers and employees) in 2 pilot branches.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">18</div>
+          <div class="stat-label"><span class="es">usuarios validación</span><span class="en">users</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label"><span class="es">agencias piloto</span><span class="en">pilot branches</span></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">-40%</div>
+          <div class="stat-label"><span class="es">tiempo percibido</span><span class="en">perceived wait time</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="process-inner fade-in">
+      <div class="section-num">05</div>
+      <div class="section-divider"></div>
+      <h2 class="section-heading"><span class="es">Resultados</span><span class="en">Results</span></h2>
+      <div class="result-banner">
+        <div class="result-title"><span class="es">Impacto del proyecto</span><span class="en">Project impact</span></div>
+        <p class="result-text es">El concepto Agencias 2.0 fue presentado a la dirección de Banco Pichincha como propuesta estratégica. La simulación de tiempos proyectó una reducción del 40% en el tiempo de espera percibido gracias al pre-check-in digital. El modelo de empleado equipado fue adoptado como requerimiento para el sistema interno.</p>
+        <p class="result-text en">The Branches 2.0 concept was presented to Banco Pichincha's leadership as a strategic proposal. Wait time simulation projected a 40% reduction in perceived wait time through digital pre-check-in. The equipped employee model was adopted as a requirement for the internal system.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="next-project fade-in">
+    <div class="next-label"><span class="es">Siguiente proyecto</span><span class="en">Next project</span></div>
+    <a href="bci.html" class="next-link">BCI Chile →</a>
+  </div>
+
+  <footer>© 2024 Andrea López · UX / Service Design</footer>
+
+  <script>
+    document.getElementById('lang-toggle').addEventListener('click',function(){
+      document.body.classList.toggle('lang-en');
+      this.textContent=document.body.classList.contains('lang-en')?'ES':'EN';
+    });
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.08});
+    document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>

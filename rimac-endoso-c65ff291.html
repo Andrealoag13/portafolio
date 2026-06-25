@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva propuesta de Endoso — Andrea López</title>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Poppins:wght@400;600;700&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --green: #07a34f; --dark: #111; --text: #333; --muted: #999; --border: #e5e5e5; --accent: #C8102E; }
+    body { font-family: 'Poppins', sans-serif; color: var(--text); background: #fff; }
+    a { color: inherit; text-decoration: none; }
+    body .en { display: none; }
+    body.lang-en .es { display: none; }
+    body.lang-en .en { display: block; }
+    span.en, a.en { display: none; }
+    body.lang-en span.es, body.lang-en a.es { display: none; }
+    body.lang-en span.en, body.lang-en a.en { display: inline; }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+    footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+    .pill { display: inline-block; background: rgba(255,255,255,0.18); border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 600; margin: 4px; color: #fff; }
+    .tool-pill { display: inline-block; background: #f0f0f0; border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 500; margin: 4px 4px 4px 0; color: var(--text); }
+    .section-divider { height: 4px; background: var(--green); border-radius: 2px; margin: 8px 0 32px; }
+    .process-section { padding: 64px 24px; }
+    .process-section:nth-child(odd) { background: #fff; }
+    .process-section:nth-child(even) { background: #fafafa; }
+    .process-inner { max-width: 860px; margin: 0 auto; }
+    .section-num { font-family: 'Epilogue', sans-serif; font-size: 100px; font-weight: 700; color: var(--accent); opacity: 0.12; line-height: 1; margin-bottom: -20px; }
+    .section-heading { font-family: 'Epilogue', sans-serif; font-size: 28px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0; }
+    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="index.html" style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:18px;color:var(--dark);">Andrea López</a>
+  <div style="display:flex;align-items:center;gap:24px;">
+    <a href="index.html" style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;">← <span class="es">Volver</span><span class="en">Back</span></a>
+    <a href="about.html" style="font-size:14px;font-weight:600;"><span class="es">Sobre mí</span><span class="en">About</span></a>
+    <button id="lang-toggle" style="border:1.5px solid currentColor;padding:4px 12px;border-radius:4px;cursor:pointer;background:transparent;font-family:inherit;font-weight:600;font-size:13px;">EN</button>
+    <a href="ANDREA-LOPEZ-CV.pdf" target="_blank" style="background:var(--green);color:#fff;padding:8px 18px;border-radius:6px;font-weight:600;font-size:13px;">CV</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="background:#C8102E;color:#fff;padding:120px 24px 80px;position:relative;overflow:hidden;">
+  <div style="font-family:'Epilogue',sans-serif;font-size:280px;font-weight:700;opacity:0.15;position:absolute;right:-20px;bottom:-40px;line-height:1;pointer-events:none;user-select:none;">01</div>
+  <div style="max-width:860px;margin:0 auto;position:relative;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:0.8;margin-bottom:16px;">SERVICE DESIGN</div>
+    <h1 style="font-family:'Epilogue',sans-serif;font-size:56px;font-weight:700;line-height:1.1;margin-bottom:16px;">
+      <span class="es">Nueva propuesta de Endoso</span>
+      <span class="en">New Endorsement Proposal</span>
+    </h1>
+    <p class="es" style="font-size:20px;opacity:0.85;margin-bottom:32px;max-width:600px;">Propuesta holística para digitalizar el proceso de endoso de seguros de vida en Rimac</p>
+    <p class="en" style="font-size:20px;opacity:0.85;margin-bottom:32px;max-width:600px;">Holistic proposal to digitize the life insurance endorsement process at Rimac</p>
+    <div style="display:flex;flex-wrap:wrap;gap:32px;margin-top:8px;">
+      <div>
+        <div style="font-size:11px;opacity:0.65;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;"><span class="es">Rol</span><span class="en">Role</span></div>
+        <div style="font-weight:600;font-size:15px;">Service Designer / UX Designer</div>
+      </div>
+      <div>
+        <div style="font-size:11px;opacity:0.65;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;"><span class="es">Duración</span><span class="en">Duration</span></div>
+        <div style="font-weight:600;font-size:15px;"><span class="es">10 meses</span><span class="en">10 months</span></div>
+      </div>
+      <div>
+        <div style="font-size:11px;opacity:0.65;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;"><span class="es">Empresa</span><span class="en">Company</span></div>
+        <div style="font-weight:600;font-size:15px;">Rimac</div>
+      </div>
+      <div>
+        <div style="font-size:11px;opacity:0.65;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;"><span class="es">Año</span><span class="en">Year</span></div>
+        <div style="font-weight:600;font-size:15px;">2021</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW PANEL -->
+<div style="max-width:1100px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;">
+
+  <!-- Sidebar -->
+  <div style="background:#f8f8f8;padding:32px;border-radius:12px;position:sticky;top:80px;">
+
+    <div style="border-left:3px solid var(--green);padding-left:14px;margin-bottom:28px;">
+      <div style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:14px;color:var(--dark);margin-bottom:8px;"><span class="es">¿Cómo empezó?</span><span class="en">How did it start?</span></div>
+      <p class="es" style="font-size:13px;color:var(--muted);line-height:1.7;">El proceso de endoso de seguros de vida era completamente manual y en papel, generando fricción tanto para clientes como para asesores.</p>
+      <p class="en" style="font-size:13px;color:var(--muted);line-height:1.7;">The life insurance endorsement process was entirely manual and paper-based, creating friction for both customers and advisors.</p>
+    </div>
+
+    <div style="border-left:3px solid var(--green);padding-left:14px;margin-bottom:28px;">
+      <div style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:14px;color:var(--dark);margin-bottom:8px;"><span class="es">Objetivos</span><span class="en">Goals</span></div>
+      <p class="es" style="font-size:13px;color:var(--muted);line-height:1.7;">Digitalizar y simplificar el flujo de endoso, reduciendo tiempos de procesamiento y mejorando la experiencia del asegurado.</p>
+      <p class="en" style="font-size:13px;color:var(--muted);line-height:1.7;">Digitize and simplify the endorsement flow, reducing processing times and improving the insured's experience.</p>
+    </div>
+
+    <div style="border-left:3px solid var(--green);padding-left:14px;margin-bottom:28px;">
+      <div style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:14px;color:var(--dark);margin-bottom:8px;"><span class="es">La propuesta final</span><span class="en">Final proposal</span></div>
+      <p class="es" style="font-size:13px;color:var(--muted);line-height:1.7;">Una solución digital end-to-end que integra el portal web, la app móvil y el sistema interno de asesores bajo un único flujo de endoso.</p>
+      <p class="en" style="font-size:13px;color:var(--muted);line-height:1.7;">An end-to-end digital solution integrating the web portal, mobile app, and internal advisor system under a single endorsement flow.</p>
+    </div>
+
+    <div style="border-left:3px solid var(--green);padding-left:14px;margin-bottom:28px;">
+      <div style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:14px;color:var(--dark);margin-bottom:8px;"><span class="es">Mi rol</span><span class="en">My role</span></div>
+      <p style="font-size:13px;color:var(--muted);">Service Designer / UX Designer</p>
+    </div>
+
+    <div style="border-left:3px solid var(--green);padding-left:14px;margin-bottom:28px;">
+      <div style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:14px;color:var(--dark);margin-bottom:8px;"><span class="es">Artefactos</span><span class="en">Artifacts</span></div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.8;">Desk research · entrevistas a profundidad · encuestas · mapas de afinidad · trend analysis · HMWs · ideación · brainstorm · journey map · storyboard · service blueprint · priorizaciones · prototipado</p>
+    </div>
+
+    <div style="border-left:3px solid var(--green);padding-left:14px;">
+      <div style="font-family:'Epilogue',sans-serif;font-weight:700;font-size:14px;color:var(--dark);margin-bottom:10px;"><span class="es">Herramientas</span><span class="en">Tools</span></div>
+      <span class="tool-pill">Figma</span>
+      <span class="tool-pill">Mural</span>
+      <span class="tool-pill">Excel</span>
+      <span class="tool-pill">RRSS</span>
+      <span class="tool-pill">Maze</span>
+    </div>
+  </div>
+
+  <!-- Right detail -->
+  <div class="fade-in">
+    <h2 style="font-family:'Epilogue',sans-serif;font-size:28px;font-weight:700;color:var(--dark);margin-bottom:20px;"><span class="es">Contexto del proyecto</span><span class="en">Project context</span></h2>
+    <p class="es" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:16px;">Rimac Seguros es una de las aseguradoras más grandes del Perú. El proceso de endoso — la modificación de una póliza de seguro de vida — era completamente manual, requiriendo documentación física y múltiples visitas a oficinas o contacto con asesores.</p>
+    <p class="en" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:16px;">Rimac Seguros is one of Peru's largest insurers. The endorsement process — modifying a life insurance policy — was entirely manual, requiring physical documentation and multiple office visits or advisor contact.</p>
+    <p class="es" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:16px;">Durante 10 meses lideré el diseño de una propuesta holística que reimaginó este proceso desde la perspectiva del usuario, integrando todas las partes involucradas: clientes, asesores, personal de back-office y sistemas internos.</p>
+    <p class="en" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:16px;">Over 10 months I led the design of a holistic proposal that reimagined this process from the user's perspective, integrating all parties involved: customers, advisors, back-office staff, and internal systems.</p>
+  </div>
+</div>
+
+<!-- PROCESS SECTIONS -->
+
+<!-- Section 00 -->
+<div class="process-section">
+  <div class="process-inner fade-in">
+    <div class="section-num">00</div>
+    <div class="section-divider"></div>
+    <h3 class="section-heading"><span class="es">Nuestro reto y contexto</span><span class="en">Our challenge and context</span></h3>
+    <p class="es" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Entender el ecosistema actual del proceso de endoso y detectar los principales puntos de dolor de todos los actores involucrados.</p>
+    <p class="en" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Understanding the current endorsement process ecosystem and detecting the main pain points of all actors involved.</p>
+    <img src="https://www.figma.com/api/mcp/asset/ff66a977-d4ec-4b49-9a31-18d30779e4a3" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Challenge and context">
+    <img src="https://www.figma.com/api/mcp/asset/eec34f17-0b04-488e-98db-d89615fb47ae" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Challenge context 2">
+  </div>
+</div>
+
+<!-- Section 01 -->
+<div class="process-section">
+  <div class="process-inner fade-in">
+    <div class="section-num">01</div>
+    <div class="section-divider"></div>
+    <h3 class="section-heading">Research</h3>
+    <p class="es" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Realizamos entrevistas a profundidad, encuestas y desk research para entender las necesidades de clientes y asesores.</p>
+    <p class="en" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">We conducted in-depth interviews, surveys, and desk research to understand customer and advisor needs.</p>
+    <img src="https://www.figma.com/api/mcp/asset/e619ed50-abf2-4c66-bb71-70dc69b472ba" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Research">
+    <img src="https://www.figma.com/api/mcp/asset/36b53882-4c3d-495f-a26d-ba924d9cec92" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Research findings">
+    <img src="https://www.figma.com/api/mcp/asset/cee0385e-85a6-40e1-8d11-9cdcf85a73f0" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Research insights">
+  </div>
+</div>
+
+<!-- Section 02 -->
+<div class="process-section">
+  <div class="process-inner fade-in">
+    <div class="section-num">02</div>
+    <div class="section-divider"></div>
+    <h3 class="section-heading"><span class="es">Definición</span><span class="en">Definition</span></h3>
+    <p class="es" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Sintetizamos los hallazgos en user personas, journey maps y problem statements para alinear al equipo.</p>
+    <p class="en" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">We synthesized findings into user personas, journey maps, and problem statements to align the team.</p>
+    <h4 style="font-family:'Epilogue',sans-serif;font-size:17px;font-weight:700;color:var(--dark);margin-bottom:16px;">User Personas</h4>
+    <div class="grid-2">
+      <img src="https://www.figma.com/api/mcp/asset/75cf8a0b-4c2f-4a36-b26b-a70210fb91c5" style="width:100%;border-radius:8px;" loading="lazy" alt="Persona 1">
+      <img src="https://www.figma.com/api/mcp/asset/c8b811dc-c01c-4541-91b1-5f5a44e5cf3d" style="width:100%;border-radius:8px;" loading="lazy" alt="Persona 2">
+    </div>
+    <img src="https://www.figma.com/api/mcp/asset/5ad4d2e6-7eb9-4ece-b7eb-9879a5816016" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Definition artifact">
+    <img src="https://www.figma.com/api/mcp/asset/1cf27f89-10c4-4ad1-851b-e4dc39e4ba48" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Journey map">
+    <img src="https://www.figma.com/api/mcp/asset/49a69402-bac2-416c-b061-07fcedd83178" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Problem statement">
+  </div>
+</div>
+
+<!-- Section 03 -->
+<div class="process-section">
+  <div class="process-inner fade-in">
+    <div class="section-num">03</div>
+    <div class="section-divider"></div>
+    <h3 class="section-heading"><span class="es">Ideación</span><span class="en">Ideation</span></h3>
+    <p class="es" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Workshops de ideación con el equipo para generar soluciones creativas a partir de los insights del research.</p>
+    <p class="en" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Ideation workshops with the team to generate creative solutions based on research insights.</p>
+    <img src="https://www.figma.com/api/mcp/asset/660831ff-ca58-4c41-8c6b-0e8749d5f313" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Ideation">
+    <img src="https://www.figma.com/api/mcp/asset/b6cf6c0f-4564-493b-96d1-de37a8948bc0" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Ideation workshop">
+  </div>
+</div>
+
+<!-- Section 04 -->
+<div class="process-section">
+  <div class="process-inner fade-in">
+    <div class="section-num">04</div>
+    <div class="section-divider"></div>
+    <h3 class="section-heading"><span class="es">Prototipado y testing</span><span class="en">Prototyping and testing</span></h3>
+    <p class="es" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">Prototipamos la solución en Figma y realizamos rondas de testing con usuarios reales para validar y refinar el diseño.</p>
+    <p class="en" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">We prototyped the solution in Figma and conducted testing rounds with real users to validate and refine the design.</p>
+    <img src="https://www.figma.com/api/mcp/asset/5390f3af-de76-404e-a4b4-adbda49ace95" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Prototype">
+    <img src="https://www.figma.com/api/mcp/asset/19a4b24d-1c41-4162-bcae-88a076eefdac" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Testing">
+    <img src="https://www.figma.com/api/mcp/asset/968d2a27-9d34-472f-9659-5bad9506ccb9" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Testing results">
+    <img src="https://www.figma.com/api/mcp/asset/44ae0044-245f-4153-b6cc-def83654d548" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Iteration">
+    <img src="https://www.figma.com/api/mcp/asset/757db993-c680-4cc6-a704-f49e5aea14af" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Final prototype">
+  </div>
+</div>
+
+<!-- Section 05 -->
+<div class="process-section">
+  <div class="process-inner fade-in">
+    <div class="section-num">05</div>
+    <div class="section-divider"></div>
+    <h3 class="section-heading"><span class="es">MVP y resultados</span><span class="en">MVP and results</span></h3>
+    <p class="es" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">El MVP lanzado redujo significativamente los tiempos de procesamiento y mejoró la satisfacción de clientes y asesores.</p>
+    <p class="en" style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.7;">The launched MVP significantly reduced processing times and improved satisfaction for both customers and advisors.</p>
+    <div class="grid-2">
+      <img src="https://www.figma.com/api/mcp/asset/6e7f2db9-1b99-48ec-95bb-4229260ec98c" style="width:100%;border-radius:8px;" loading="lazy" alt="MVP 1">
+      <img src="https://www.figma.com/api/mcp/asset/82e4d141-4c3d-4d27-a047-0e1025069103" style="width:100%;border-radius:8px;" loading="lazy" alt="MVP 2">
+    </div>
+    <img src="https://www.figma.com/api/mcp/asset/fa7f5a76-4dd3-4cdc-847c-18bf91945fe7" style="width:100%;border-radius:8px;margin:16px 0;" loading="lazy" alt="Results">
+  </div>
+</div>
+
+<!-- NEXT PROJECT CTA -->
+<div style="background:#f8f8f8;text-align:center;padding:80px 24px;">
+  <div style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;"><span class="es">SIGUIENTE PROYECTO</span><span class="en">NEXT PROJECT</span></div>
+  <a href="pichincha.html" style="display:inline-block;">
+    <div style="font-family:'Epilogue',sans-serif;font-size:32px;font-weight:700;color:var(--dark);margin-bottom:8px;">Agencias 2.0 — Banco Pichincha</div>
+    <div style="color:var(--green);font-weight:600;font-size:16px;"><span class="es">Siguiente proyecto →</span><span class="en">Next project →</span></div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>@2024 Design by Andrea López</p>
+</footer>
+
+<script>
+  document.getElementById('lang-toggle').addEventListener('click', function() {
+    document.body.classList.toggle('lang-en');
+    this.textContent = document.body.classList.contains('lang-en') ? 'ES' : 'EN';
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
